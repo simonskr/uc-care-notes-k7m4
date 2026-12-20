@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UC Care Notes — Bilingual Reference Cards</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --border: #dbe3ec;
+      --border-strong: #cbd5e1;
+      --nhs-blue: #005eb8;
+      --nhs-blue-soft: #e8f2fc;
+      --teal: #0f5c73;
+      --radius: 14px;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px 48px;
+    }
+    body.lang-en .t-pl { display: none !important; }
+    body.lang-pl .t-en { display: none !important; }
+    .wrap { width: 100%; max-width: 680px; }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: var(--nhs-blue);
+      color: #fff;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      padding: 4px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 99px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 99px;
+      cursor: pointer;
+    }
+    .lang-btn[aria-pressed="true"] {
+      background: var(--nhs-blue);
+      color: #fff;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 0 0 22px;
+      color: var(--ink-muted);
+      font-size: 15.5px;
+    }
+    .cards {
+      display: grid;
+      gap: 14px;
+    }
+    a.card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--nhs-blue);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    a.card.teal { border-left-color: var(--teal); }
+    a.card:hover {
+      transform: translateY(-1px);
+      border-color: var(--nhs-blue);
+    }
+    .card-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--nhs-blue);
+      margin-bottom: 4px;
+    }
+    a.card.teal .card-kicker { color: var(--teal); }
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+    .card p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 14.5px;
+    }
+    .foot {
+      margin-top: 24px;
+      font-size: 12.5px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body class="lang-en">
+  <div class="wrap">
+    <div class="top">
+      <span class="badge">EN / PL &bull; UC Reference</span>
+      <div class="lang-toggle" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="pl" aria-pressed="false">PL</button>
+      </div>
+    </div>
+
+    <h1>
+      <span class="t-en">Ulcerative Colitis — Inpatient Care Notes</span>
+      <span class="t-pl">WZJG — Przewodniki i karta na obch&oacute;d</span>
+    </h1>
+    <p class="sub">
+      <span class="t-en">Two simple, print-ready, bilingual reference cards backed by verified NHS, NICE, BSG, and PubMed links.</span>
+      <span class="t-pl">Dwie proste, dwuj&#281;zyczne karty do czytania na telefonie lub druku A4, oparte o zweryfikowane &#378;r&oacute;d&#322;a NHS, NICE, BSG i PubMed.</span>
+    </p>
+
+    <div class="cards">
+      <a class="card" href="rinvoq-guide.html">
+        <div class="card-kicker"><span class="t-en">Visual Patient Guide</span><span class="t-pl">Przewodnik wizualny</span></div>
+        <h2><span class="t-en">Rinvoq (Upadacitinib) — Timeline, Steroids &amp; Source Map</span><span class="t-pl">Rinvoq (upadacytynib) — Czas, sterydy i mapa &#378;r&oacute;de&#322;</span></h2>
+        <p><span class="t-en">Easy progress bars for Days 1–5 through Year 1, how Rinvoq pairs with hydrocortisone/prednisolone and a standard weekly taper, 4 daily rules, and clickable 1-to-1 claim-to-source provenance.</span><span class="t-pl">Czytelne paski post&#281;pu (dni 1–5 do 1. roku), &#322;&#261;czenie z hydrokortyzonem/prednizolonem i standardowym tygodniowym schodzeniem, 4 proste zasady oraz klikalna tabela dowod&oacute;w.</span></p>
+      </a>
+
+      <a class="card teal" href="ward-checklist.html">
+        <div class="card-kicker"><span class="t-en">Interactive Bedside Tool</span><span class="t-pl">Interaktywna lista kontrolna</span></div>
+        <h2><span class="t-en">Inpatient Ward-Round Checklist &amp; Holiday Safety Net</span><span class="t-pl">Karta na obch&oacute;d lekarski i siatka na &#347;wi&#281;ta</span></h2>
+        <p><span class="t-en">Tickable bedside checkboxes (saved locally in your browser), polite doctor scripts (with verbatim EN in PL mode), lab note fields, hard do-not-take warnings, and safe discharge checks.</span><span class="t-pl">Lista z polami do odhaczania (zapisywana lokalnie w przegl&#261;darce), gotowe pytania po angielsku, pola na wyniki bada&#324;, czerwone linie (czego nie bra&#263;) i kontrola wypisu.</span></p>
+      </a>
+    </div>
+
+    <p class="foot">
+      <span class="t-en">Anonymised static reference for educational &amp; shared clinical discussion. Always confirm treatment decisions with your gastroenterology team.</span>
+      <span class="t-pl">Zanonimizowane materia&#322;y pomocnicze do wsp&oacute;lnej rozmowy z zespo&#322;em gastro. Decyzje terapeutyczne zawsze potwierdzaj z lekarzem prowadz&#261;cym.</span>
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      const KEY = "uc_care_home_lang";
+      const btns = Array.from(document.querySelectorAll(".lang-btn[data-lang]"));
+      const titles = {
+        en: "UC Care Notes — Bilingual Reference Cards",
+        pl: "WZJG — Przewodniki i karta na obchód"
+      };
+      let lang = "en";
+      try {
+        const s = localStorage.getItem(KEY);
+        if (s === "pl" || s === "en") lang = s;
+      } catch (e) {}
+      function apply(l, save) {
+        lang = l === "pl" ? "pl" : "en";
+        document.body.classList.toggle("lang-en", lang === "en");
+        document.body.classList.toggle("lang-pl", lang === "pl");
+        document.documentElement.lang = lang === "pl" ? "pl" : "en-GB";
+        document.title = titles[lang];
+        btns.forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false"));
+        if (save) { try { localStorage.setItem(KEY, lang); } catch (e) {} }
+      }
+      btns.forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang, true)));
+      apply(lang, false);
+    })();
+  </script>
+</body>
+</html>

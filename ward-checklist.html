@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UC Inpatient Ward-Round Checklist (Mon 21 – Wed 23 Dec)</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-subtle: #64748b;
+      --border: #dbe3ec;
+      --border-strong: #cbd5e1;
+      --nhs-blue: #005eb8;
+      --nhs-blue-soft: #e8f2fc;
+      --teal: #0f5c73;
+      --teal-soft: #e6f4f7;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+      --green: #15803d;
+      --green-bg: #f0fdf4;
+      --green-border: #bbf7d0;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      font-size: 15px;
+      padding-bottom: 48px;
+    }
+
+    /* Language Toggle Rules (Zero DOM Mutation, 100% State Preservation) */
+    body.lang-en .t-pl { display: none !important; }
+    body.lang-pl .t-en { display: none !important; }
+
+    /* Sticky Header & Progress */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px 8px;
+    }
+
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nhs-badge {
+      background: var(--nhs-blue);
+      color: #fff;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      padding: 3px 7px;
+      border-radius: 5px;
+      text-transform: uppercase;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* EN | PL Segmented Toggle Pill */
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 99px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      padding: 4px 10px;
+      border-radius: 99px;
+      cursor: pointer;
+      line-height: 1.2;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--nhs-blue);
+      color: #fff;
+      box-shadow: 0 1px 2px rgba(0, 94, 184, 0.25);
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      line-height: 1.2;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover { background: var(--surface-soft); }
+    .btn-primary {
+      background: var(--nhs-blue);
+      border-color: var(--nhs-blue);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #004b93; }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 7px;
+      background: var(--surface-soft);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--green);
+      transition: width 0.2s ease;
+    }
+
+    .progress-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 0 2px;
+      scrollbar-width: none;
+    }
+    .nav-pills::-webkit-scrollbar { display: none; }
+
+    .nav-pill {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--teal);
+      background: var(--teal-soft);
+      border: 1px solid #c7e5ec;
+      padding: 4px 10px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .nav-pill.red {
+      color: var(--red);
+      background: var(--red-bg);
+      border-color: var(--red-border);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px 14px 24px;
+    }
+
+    .status-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--nhs-blue);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .status-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--nhs-blue);
+      margin: 0 0 6px;
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px 14px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .status-grid strong { color: var(--ink); }
+
+    section {
+      margin-bottom: 24px;
+      scroll-margin-top: 124px;
+    }
+
+    .sec-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 0 10px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    .sec-header h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .sec-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--nhs-blue-soft);
+      color: var(--nhs-blue);
+      white-space: nowrap;
+    }
+
+    .sec-tag.amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+    .sec-tag.red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+    .sec-tag.teal { background: var(--teal-soft); color: var(--teal); }
+
+    /* Checklist Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .card.is-done {
+      border-color: var(--green-border);
+      background: var(--green-bg);
+    }
+
+    .card.priority-crit { border-left: 4px solid var(--red); }
+    .card.priority-high { border-left: 4px solid var(--nhs-blue); }
+    .card.priority-teal { border-left: 4px solid var(--teal); }
+    .card.is-done.priority-crit,
+    .card.is-done.priority-high,
+    .card.is-done.priority-teal { border-left-color: var(--green); }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .check-row input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      margin: 1px 0 0;
+      border: 2px solid var(--border-strong);
+      border-radius: 6px;
+      background: #fff;
+      cursor: pointer;
+      display: grid;
+      place-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .check-row input[type="checkbox"]:checked {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .check-row input[type="checkbox"]:checked::after {
+      content: "";
+      width: 12px;
+      height: 7px;
+      border-left: 2.5px solid #fff;
+      border-bottom: 2.5px solid #fff;
+      transform: rotate(-45deg) translate(1px, -1px);
+    }
+
+    .item-body { flex: 1; min-width: 0; }
+
+    .item-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .item-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+      line-height: 1.3;
+      cursor: pointer;
+    }
+
+    .card.is-done .item-title {
+      text-decoration: line-through;
+      color: var(--green);
+    }
+
+    .pill-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .pill-crit { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+    .pill-high { background: var(--nhs-blue-soft); color: var(--nhs-blue); }
+    .pill-time { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+
+    .why-line {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .why-line strong { color: var(--ink); }
+
+    /* Verbatim Doctor Script Box */
+    .say-box {
+      background: #f8fafc;
+      border: 1px solid #d5e2ee;
+      border-left: 3px solid var(--teal);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      margin: 8px 0;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .say-label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--teal);
+      margin-bottom: 3px;
+    }
+
+    .say-pl-gloss {
+      margin: 0 0 7px;
+      padding-bottom: 7px;
+      border-bottom: 1px dashed #cbd5e1;
+      color: var(--ink-muted);
+      font-size: 13.2px;
+    }
+
+    .say-pl-gloss strong { color: var(--ink); }
+
+    .say-en-verbatim {
+      color: var(--ink);
+      font-size: 13.4px;
+    }
+
+    /* Details Toggle */
+    details {
+      margin-top: 8px;
+      border-top: 1px dashed var(--border);
+      padding-top: 7px;
+    }
+
+    summary {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--nhs-blue);
+      cursor: pointer;
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::before {
+      content: "▸";
+      display: inline-block;
+      transition: transform 0.15s ease;
+    }
+    details[open] summary::before { transform: rotate(90deg); }
+
+    .details-body {
+      margin-top: 8px;
+      font-size: 13.2px;
+      color: var(--ink-muted);
+    }
+
+    .details-body ul {
+      margin: 4px 0 0;
+      padding-left: 18px;
+    }
+
+    .details-body li { margin-bottom: 4px; }
+    .details-body strong { color: var(--ink); }
+
+    /* Compact Comparison Table */
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin: 8px 0 4px;
+    }
+
+    .mini-table th, .mini-table td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .mini-table th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Source Pills */
+    .sources {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 9px;
+    }
+
+    .src-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--nhs-blue);
+      background: var(--nhs-blue-soft);
+      border: 1px solid #cde1f5;
+      padding: 2px 7px;
+      border-radius: 99px;
+      transition: background 0.12s ease;
+    }
+
+    .src-pill:hover {
+      background: #d7e9fb;
+      text-decoration: underline;
+    }
+
+    /* Bedside Lab Number Inputs */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+      padding: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .lab-field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+
+    .lab-field input {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 13px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .lab-field input:focus {
+      outline: 2px solid rgba(0, 94, 184, 0.25);
+      border-color: var(--nhs-blue);
+    }
+
+    /* Red Lines Strip */
+    .red-card {
+      background: var(--red-bg);
+      border: 1.5px solid var(--red-border);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+    }
+
+    .red-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .red-item {
+      background: #fff;
+      border: 1px solid var(--red-border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+
+    .red-item strong {
+      display: block;
+      color: var(--red);
+      font-size: 13.2px;
+      margin-bottom: 2px;
+    }
+
+    /* Emergency Card */
+    .emerg-card {
+      background: var(--surface);
+      border: 1.5px solid var(--nhs-blue);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .phone-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .phone-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--nhs-blue-soft);
+      color: var(--nhs-blue);
+      border: 1px solid #b8d6f4;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 7px 11px;
+      border-radius: 8px;
+    }
+
+    .phone-btn.urgent {
+      background: var(--red-bg);
+      color: var(--red);
+      border-color: var(--red-border);
+    }
+
+    .footer-note {
+      margin-top: 24px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--ink-subtle);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Print A4 Optimization */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 11mm 11mm 12mm;
+      }
+
+      body {
+        background: #fff;
+        font-size: 10pt;
+        line-height: 1.38;
+        padding-bottom: 0;
+      }
+
+      .topbar {
+        position: static;
+        border-bottom: 1.5pt solid #0f172a;
+        padding: 0 0 6pt;
+        margin-bottom: 8pt;
+      }
+
+      .toolbar-actions, .nav-pills, .progress-wrap { display: none !important; }
+
+      main {
+        max-width: none;
+        padding: 0;
+      }
+
+      .card, .status-card, .red-card, .emerg-card {
+        box-shadow: none;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        padding: 8pt 10pt;
+        margin-bottom: 7pt;
+      }
+
+      section { margin-bottom: 12pt; }
+
+      .check-row input[type="checkbox"] {
+        width: 13pt;
+        height: 13pt;
+        min-width: 13pt;
+        border: 1.2pt solid #334155;
+      }
+
+      .say-box {
+        background: #f8fafc !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 6pt 8pt;
+      }
+
+      .src-pill {
+        border: 0.6pt solid #94a3b8;
+        color: #0f172a;
+        background: #fff;
+        font-size: 8.5pt;
+      }
+
+      .lab-field input {
+        border: 0.6pt solid #94a3b8;
+        padding: 3pt 5pt;
+        font-size: 9pt;
+      }
+    }
+  </style>
+</head>
+<body class="lang-en">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <div class="brand">
+          <span class="nhs-badge">UC Ward Card</span>
+          <span class="brand-title">
+            <span class="t-en">Inpatient Ward-Round Card</span>
+            <span class="t-pl">Karta na obch&oacute;d lekarski (WZJG)</span>
+          </span>
+        </div>
+        <div class="toolbar-actions">
+          <div class="lang-toggle" role="group" aria-label="Language switch">
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-lang="pl" aria-pressed="false">PL</button>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="window.print()">
+            <span class="t-en">Print A4</span>
+            <span class="t-pl">Drukuj A4</span>
+          </button>
+          <button type="button" class="btn" id="resetBtn">
+            <span class="t-en">Reset</span>
+            <span class="t-pl">Wyczy&#347;&#263;</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <span class="progress-label" id="progressLabel">0 / 15 done</span>
+      </div>
+
+      <nav class="nav-pills" aria-label="Jump to section">
+        <a class="nav-pill" href="index.html">&larr; <span class="t-en">Home</span><span class="t-pl">Start</span></a>
+        <a class="nav-pill" href="#sec-today"><span class="t-en">Sun 20 Dec</span><span class="t-pl">Nd 20 gru</span></a>
+        <a class="nav-pill" href="#sec-monday"><span class="t-en">Mon 21 Ward Round (6)</span><span class="t-pl">Pn 21 obch&oacute;d (6)</span></a>
+        <a class="nav-pill" href="#sec-discharge"><span class="t-en">Before Discharge (Wed 23)</span><span class="t-pl">Przed wypisem (&#346;r 23)</span></a>
+        <a class="nav-pill" href="#sec-food"><span class="t-en">Food &amp; ORS</span><span class="t-pl">Dieta i ORS</span></a>
+        <a class="nav-pill red" href="#sec-redlines"><span class="t-en">Hard Do-Not-Take</span><span class="t-pl">Zakazane teraz</span></a>
+        <a class="nav-pill" href="#sec-emergency"><span class="t-en">Holiday Emergency</span><span class="t-pl">Alarm &#347;wi&#261;teczny</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Live Status Banner -->
+    <div class="status-card">
+      <div class="status-title">
+        <span class="t-en">Bedside Snapshot — Sun 20 Dec 17:18 (Day 12 IV HC / Day 4 UPA) &rarr; Mon 21 Dec Office Consult</span>
+        <span class="t-pl">Stan na dzi&#347; — Nd 20 gru 17:18 (12. doba HC i.v. / 4. dzie&#324; UPA) &rarr; Pn 21 gru rozmowa</span>
+      </div>
+      <div class="status-grid">
+        <div>
+          <span class="t-en"><strong>Meds:</strong> <strong>IV HC 100 mg QDS (400 mg/d)</strong> + <strong>Upadacitinib 45 mg OD</strong> (Thu 17 Dec) + LMWH + Ca/Vit D. <strong>Last IFX: ~4–5 wk ago.</strong></span>
+          <span class="t-pl"><strong>Leki:</strong> <strong>HC i.v. 4&times;100 mg (400 mg/d)</strong> + <strong>upadacytynib 45 mg 1&times;/d</strong> (od 17 gru) + HDCz + Ca/Wit. D. <strong>Ost. IFX: ~4–5 tyg. temu.</strong></span>
+        </div>
+        <div>
+          <span class="t-en"><strong>Vitals &amp; Labs:</strong> Temp <strong>normal</strong>; <strong>BP 105/70 (NEWS2 +1)</strong>; HR 85–90; post-lunch <strong>CBG 7.8</strong>; AXR normal; <em>C. diff</em> neg; WBC 18; CRP &ldquo;normal&rdquo;; <strong>CMV pending</strong>.</span>
+          <span class="t-pl"><strong>Parametry i badania:</strong> Temp. <strong>norma</strong>; <strong>RR 105/70 (NEWS2 +1)</strong>; t&#281;tno 85–90; cukier po ob. <strong>7,8</strong>; RTG czyste; <em>C. diff</em> uj.; WBC 18; CRP &bdquo;norma&rdquo;; <strong>CMV w toku</strong>.</span>
+        </div>
+        <div>
+          <span class="t-en"><strong>Stools:</strong> Blood <strong>77% &rarr; 0–9%</strong> trace; <strong>15–17/d Type 7</strong> yellow &ldquo;sandy&rdquo; water (<strong>6 unprovoked night</strong>). <strong>Mesalazine foam burned</strong> (Budenofalk tolerated).</span>
+          <span class="t-pl"><strong>Stolce:</strong> Krew <strong>77% &rarr; 0–9%</strong> &#347;lad; <strong>15–17/d typ 7</strong> &#380;&oacute;&#322;ta wodnista (<strong>6 samoistnych w nocy</strong>). <strong>Pianka mesalazyna piek&#322;a</strong> (Budenofalk tolerowany).</span>
+        </div>
+        <div>
+          <span class="t-en"><strong>Calendar Risk:</strong> UK Christmas/NY holidays <strong>25–28 Dec &amp; 1 Jan</strong> (IBD voicemail closed; CEPOD rota 24–27 Dec).</span>
+          <span class="t-pl"><strong>Ryzyko kalendarza:</strong> &#347;wi&#281;ta w UK <strong>25–28 gru i 1 sty</strong> (infolinia IBD zamkni&#281;ta; dy&#380;ury CEPOD 24–27 gru).</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION A: DO TODAY (SUN 20 DEC) -->
+    <section id="sec-today">
+      <div class="sec-header">
+        <h2>
+          <span class="t-en">A. Do Today (Sun 20 Dec — Day 4 Upadacitinib)</span>
+          <span class="t-pl">A. Na dzi&#347; (Nd 20 gru — 4. dzie&#324; upadacytynibu)</span>
+        </h2>
+        <span class="sec-tag teal"><span class="t-en">Tonight</span><span class="t-pl">Dzi&#347; w nocy</span></span>
+      </div>
+
+      <article class="card priority-teal">
+        <div class="check-row">
+          <input type="checkbox" id="cb-sun-sleep" data-id="sun-sleep" />
+          <div class="item-body">
+            <div class="item-head">
+              <label class="item-title" for="cb-sun-sleep">
+                <span class="t-en">1. Protect Tonight's Sleep (Stop Overnight CBGs: Post-Lunch 7.8 &lt;10 + Clustered IV + Check NEWS2)</span>
+                <span class="t-pl">1. Ochrona snu dzi&#347; w nocy (koniec nocnych CBG: po ob. 7,8 &lt;10 + &#322;&#261;czone dawki i.v. + sprawd&#378; NEWS2)</span>
+              </label>
+              <span class="pill-badge pill-high">
+                <span class="t-en">CBG 7.8 = No Night Pricks</span>
+                <span class="t-pl">CBG 7,8 = bez nocnych k&#322;u&#263;</span>
+              </span>
+            </div>
+            <p class="why-line">
+              <span class="t-en"><strong>Why:</strong> Circadian disruption impairs gut barrier repair. Her <strong>post-lunch CBG 7.8 mmol/L</strong> is strictly normal under <strong>JBDS-08 (&lt;10 mmol/L)</strong>—zero reason for 2–4 AM finger-pricks! Note <strong>BP 105/70 already scores NEWS2 +1</strong> (HR 85–90 is 1–6 bpm from +1), so request <em>clustered</em> obs rather than skipping BP safety checks.</span>
+              <span class="t-pl"><strong>Dlaczego:</strong> Przerywany sen hamuje gojenie &#347;luz&oacute;wki. Wynik <strong>glikemii po obiedzie 7,8 mmol/l</strong> mie&#347;ci si&#281; w normie <strong>JBDS-08 (&lt;10 mmol/l)</strong> — zero podstaw do nocnych nak&#322;u&#263; palca! Uwaga: <strong>RR 105/70 daje ju&#380; NEWS2 +1</strong> (t&#281;tno 85–90 jest 1–6/min od +1), wi&#281;c pro&#347; o <em>&#322;&#261;czone</em> kontrole, nie rezygnacj&#281; z pomiaru ci&#347;nienia.</span>
+            </p>
+            <div class="say-box">
+              <div class="t-en">
+                <span class="say-label">Ask Ward Doctor (or Evening Nurse for IV Clustering)</span>
+                &ldquo;Her post-lunch blood sugar is <strong>7.8 mmol/L</strong> (no diabetes), so under JBDS-08 could we step down to <strong>once-daily pre-lunch or pre-evening CBG</strong> and stop overnight finger-pricks? And because BP is 105/70, could her evening IV hydrocortisone and obs be clustered together, with any 04:00 dose given quietly via cannula?&rdquo;
+              </div>
+              <div class="t-pl">
+                <span class="say-label">O co pytasz (PL)</span>
+                <div class="say-pl-gloss">Skoro <strong>glikemia po obiedzie to 7,8 mmol/l</strong> (bez cukrzycy), prosisz o <strong>cukier raz dziennie przed obiadem lub kolacj&#261;</strong> bez k&#322;ucia w nocy (JBDS-08) oraz o po&#322;&#261;czenie wieczornej dawki HC i pomiar&oacute;w (przy RR 105/70) i ciche podanie dawki o 4:00 przez wenflon.</div>
+                <span class="say-label">Do powiedzenia / pokazania lekarzowi (EN)</span>
+                <div class="say-en-verbatim">&ldquo;Her post-lunch blood sugar is <strong>7.8 mmol/L</strong> (no diabetes), so under JBDS-08 could we step down to <strong>once-daily pre-lunch or pre-evening CBG</strong> and stop overnight finger-pricks? And because BP is 105/70, could her evening IV hydrocortisone and obs be clustered together, with any 04:00 dose given quietly via cannula?&rdquo;</div>
+              </div>
+            </div>
+            <div class="sources">
+              <a class="src-pill" href="https://www.rcp.ac.uk/media/mrllczrj/news2-chart-4_clinical-response-to-news-trigger-thresholds_0.pdf" target="_blank" rel="noopener noreferrer"><span class="t-en">RCP NEWS2 Chart 4</span><span class="t-pl">RCP NEWS2 (co 12 h)</span></a>
+              <a class="src-pill" href="https://abcd.care/resource/current/jbds-08-management-hyperglycaemia-and-steroid-glucocorticoid-therapy" target="_blank" rel="noopener noreferrer"><span class="t-en">JBDS-08 (Jan 2023)</span><span class="t-pl">JBDS-08 (glikemia na sterydach)</span></a>
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/33299116/" target="_blank" rel="noopener noreferrer"><span class="t-en">T&oacute;th 2020 (PMID 33299116)</span><span class="t-pl">T&oacute;th 2020 (sen w szpitalu)</span></a>
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/28710114/" target="_blank" rel="noopener noreferrer"><span class="t-en">Pagel 2017 (PMID 28710114)</span><span class="t-pl">Pagel 2017 (rytm dobowy jelit)</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card priority-teal">
+        <div class="check-row">
+          <input type="checkbox" id="cb-sun-chart" data-id="sun-chart" />
+          <div class="item-body">
+            <div class="item-head">
+              <label class="item-title" for="cb-sun-chart">
+                <span class="t-en">2. Annotate Today's Stool Log: Spontaneous vs Nurse-Woken + Blood = 0 + V. SMALL</span>
+                <span class="t-pl">2. Zaznacz w karcie stolc&oacute;w: samoistne vs po wybudzeniu + brak krwi + b. ma&#322;a obj&#281;to&#347;&#263;</span>
+              </label>
+            </div>
+            <p class="why-line">
+              <span class="t-en"><strong>Why:</strong> Proves bleeding stayed 0%, daytime gaps exceed 2 h, and half of night trips were caused by 2 AM obs—directly unlocking topical rectal foam and a safe taper on Monday.</span>
+              <span class="t-pl"><strong>Dlaczego:</strong> Pokazuje lekarzowi czarno na bia&#322;ym, &#380;e krwawienie ust&#261;pi&#322;o, przerwy w dzie&#324; przekraczaj&#261; 2 h, a po&#322;owa nocnych wizyt wynika&#322;a z wybudzania na pomiary — to mocny argument za piank&#261; doodbytnicz&#261; i bezpiecznym schodzeniem ze steryd&oacute;w.</span>
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card priority-teal">
+        <div class="check-row">
+          <input type="checkbox" id="cb-sun-food" data-id="sun-food" />
+          <div class="item-body">
+            <div class="item-head">
+              <label class="item-title" for="cb-sun-food">
+                <span class="t-en">3. Fresh Warm Rescue Mini-Feeds + Slow Isotonic ORS (Dioralyte / WHO-Profile)</span>
+                <span class="t-pl">3. Ma&#322;e, &#347;wie&#380;e, ciep&#322;e posi&#322;ki ratunkowe + powoli popijany ORS (Dioralyte)</span>
+              </label>
+            </div>
+            <p class="why-line">
+              <span class="t-en"><strong>Why:</strong> 4–5 small warm very-low-fat protein feeds (zero hospital soups/emulsifiers, zero chilled/reheated rice or potatoes) + slow lukewarm <strong>Dioralyte (K<sup>+</sup> 20 mmol/L)</strong> to offset Type 7 + IV hydrocortisone potassium loss.</span>
+              <span class="t-pl"><strong>Dlaczego:</strong> 4–5 ma&#322;ych, ciep&#322;ych, bardzo chudych posi&#322;k&oacute;w bia&#322;kowych (bez szpitalnych zup z emulgatorami i bez sch&#322;odzonego/odgrzewanego ry&#380;u czy ziemniak&oacute;w) + letni doustny p&#322;yn nawadniaj&#261;cy <strong>Dioralyte (z potasem K<sup>+</sup> 20 mmol/l)</strong> wyr&oacute;wnuj&#261;cy straty po biegunce typu 7 i do&#380;ylnym hydrokortyzonie.</span>
+            </p>
+            <div class="sources">
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/36739756/" target="_blank" rel="noopener noreferrer"><span class="t-en">ESPEN 2023</span><span class="t-pl">ESPEN 2023 (&#380;ywienie IBD)</span></a>
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/34774538/" target="_blank" rel="noopener noreferrer"><span class="t-en">Chassaing 2022</span><span class="t-pl">Chassaing 2022 (emulgatory)</span></a>
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/11869639/" target="_blank" rel="noopener noreferrer"><span class="t-en">WHO ORS Cochrane</span><span class="t-pl">Cochrane ORS (WHO)</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION B: MONDAY 21 DEC WARD ROUND (THE 6 HIGH-LEVERAGE ASKS) -->
+    <section id="sec-monday">
+      <div class="sec-header">
+        <h2>
+          <span class="t-en">B. Monday 21 Dec Ward Round — The 6 High-Leverage Asks</span>
+          <span class="t-pl">B. Obch&oacute;d w poniedzia&#322;ek 21 gru — 6 kluczowych pyta&#324;</span>
+        </h2>
+        <span class="sec-tag"><span class="t-en">Gastro Team</span><span class="t-pl">Zesp&oacute;&#322; gastro</span></span>
+      </div>
+
+      <!-- ASK 1 -->
+      <article class="card priority-crit">
+        <div class="check-row">
+          <input type="checkbox" id="cb-mon-1-steroid" data-id="mon-1-steroid" />
+          <div class="item-body">
+            <div class="item-head">
+              <label class="item-title" for="cb-mon-1-steroid">
+                <span class="t-en">Ask 1: Observe 48 h (Mon &rarr; Wed 23 Dec) on Oral Prednisolone 40 mg + Lying/Standing BP + Safe BSG Taper</span>
+                <span class="t-pl">Pytanie 1: Obserwacja 48 h (Pn &rarr; &#346;r 23 gru) na prednizolonie 40 mg + RR le&#380;&#261;c/stoj&#261;c + bezpieczne schodzenie BSG</span>
+              </label>
+              <span class="pill-badge pill-crit"><span class="t-en">Critical</span><span class="t-pl">Krytyczne</span></span>
+            </div>
+            <p class="why-line">
+              <span class="t-en"><strong>Why:</strong> Confirmed <strong>400 mg/d IV hydrocortisone &rarr; 40 mg oral pred</strong> cuts anti-inflammatory potency <strong>&minus;60%</strong> AND mineralocorticoid (MR) load <strong>&minus;92%</strong>—hitting its trough at <strong>24–48 h (Tue night–Wed)</strong>. Being <strong>BP 105/70 on 12.5&times; MR</strong> leaves thin postural reserve (watch lying/standing BP; brief blood-free MR-withdrawal dip &ne; UC rebound!). Dropping <strong>5 mg q3d</strong> crashes across Christmas/NY and HPA-axis danger zone.</span>
+              <span class="t-pl"><strong>Dlaczego:</strong> Potwierdzona zmiana <strong>400 mg/d HC i.v. &rarr; 40 mg prednizolonu p.o.</strong> to spadek si&#322;y przeciwzapalnej o <strong>&minus;60%</strong> i efektu mineralokortykoidowego (MR) o <strong>&minus;92%</strong> — pe&#322;ny do&#322;ek przypada po <strong>24–48 h (noc wt./&#347;r.)</strong>. <strong>RR 105/70 ju&#380; na 12,5&times; MR</strong> daje ma&#322;&#261; rezerw&#281; ortostatyczn&#261; (mierz RR le&#380;&#261;c/stoj&#261;c; chwilowy spadek bez krwi &ne; nawr&oacute;t WZJG!). Schodzenie <strong>5 mg co 3 dni</strong> uderza w &#347;wi&#281;ta i grozi niewydolno&#347;ci&#261; osi HPA.</span>
+            </p>
+            <div class="say-box">
+              <div class="t-en">
+                <span class="say-label">Say This Politely</span>
+                &ldquo;Since 400 mg/d IV hydrocortisone to oral prednisolone 40 mg hits its full &minus;60% GC / &minus;92% MR trough at 24–48 h—and her BP is already 105/70—could we observe <strong>48 hours until Wednesday 23 Dec</strong> with <strong>lying/standing BP</strong>? And instead of 5 mg every 3 days across Christmas, could we use the <strong>BSG 5 mg weekly taper (8 weeks)</strong> (or hold 40 mg Xmas / 30 mg NY, strictly 5 mg/wk &le;20 mg) with a written pause rule and <strong>Steroid Emergency Card</strong>?&rdquo;
+              </div>
+              <div class="t-pl">
+                <span class="say-label">O co pytasz (PL)</span>
+                <div class="say-pl-gloss">Prosisz o <strong>48-godzinn&#261; obserwacj&#281; do &#347;rody 23 gru</strong> z <strong>pomiarem RR le&#380;&#261;c/stoj&#261;c</strong> (&#380;eby bezpiecznie przej&#347;&#263; przez do&#322;ek &minus;60% GC / &minus;92% MR przy wyj&#347;ciowym RR 105/70), <strong>standard BSG (&minus;5 mg/tydz.)</strong> lub kompromis &#347;wi&#261;teczny (40 mg &#347;wi&#281;ta &rarr; 30 mg Nowy Rok &rarr; od 20 mg &minus;5 mg/tydz.), pisemn&#261; regu&#322;&#281; pauzy i <strong>niebiesk&#261; kart&#281; sterydow&#261; NHS</strong>.</div>
+                <span class="say-label">Do powiedzenia / pokazania lekarzowi (EN)</span>
+                <div class="say-en-verbatim">&ldquo;Since 400 mg/d IV hydrocortisone to oral prednisolone 40 mg hits its full &minus;60% GC / &minus;92% MR trough at 24–48 h—and her BP is already 105/70—could we observe <strong>48 hours until Wednesday 23 Dec</strong> with <strong>lying/standing BP</strong>? And instead of 5 mg every 3 days across Christmas, could we use the <strong>BSG 5 mg weekly taper (8 weeks)</strong> (or hold 40 mg Xmas / 30 mg NY, strictly 5 mg/wk &le;20 mg) with a written pause rule and <strong>Steroid Emergency Card</strong>?&rdquo;</div>
+              </div>
+            </div>
+            <details>
+              <summary>
+                <span class="t-en">Taper Comparison &amp; Written Pause Rule</span>
+                <span class="t-pl">Por&oacute;wnanie schemat&oacute;w odstawiania i pisemna regu&#322;a pauzy</span>
+              </summary>
+              <div class="details-body">
+                <table class="mini-table">
+                  <thead>
+                    <tr>
+                      <th><span class="t-en">Plan</span><span class="t-pl">Schemat</span></th>
+                      <th><span class="t-en">Schedule (Mon 21 Dec Switch)</span><span class="t-pl">Harmonogram (start Pn 21 gru)</span></th>
+                      <th><span class="t-en">Christmas / NY Dose</span><span class="t-pl">Dawka na &#347;wi&#281;ta i Nowy Rok</span></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong><span class="t-en">Avoid (Ward 3-day)</span><span class="t-pl">Unika&#263; (co 3 dni)</span></strong></td>
+                      <td><span class="t-en">&minus;5 mg q3d &rarr; 0 mg in 24 d</span><span class="t-pl">&minus;5 mg co 3 dni &rarr; 0 mg w 24 dni</span></td>
+                      <td><span class="t-en">Drops 24 Dec (35), 27 Dec (30), 30 Dec (25), 2 Jan (20)</span><span class="t-pl">Spadki 24 gru (35), 27 gru (30), 30 gru (25), 2 sty (20)</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong><span class="t-en">Option A (Ask First)</span><span class="t-pl">Opcja A (najpierw pro&#347; o t&#281;)</span></strong></td>
+                      <td><span class="t-en"><strong>BSG Standard:</strong> 40 mg &times; 7 d, then &minus;5 mg/week (8 wks)</span><span class="t-pl"><strong>Standard BSG:</strong> 40 mg &times; 7 dni, potem &minus;5 mg/tydz. (8 tyg.)</span></td>
+                      <td><span class="t-en">Steady <strong>40 mg</strong> (25–27 Dec); <strong>35 mg</strong> (28 Dec–3 Jan)</span><span class="t-pl">Stabilne <strong>40 mg</strong> (25–27 gru); <strong>35 mg</strong> (28 gru–3 sty)</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong><span class="t-en">Option B (Backup)</span><span class="t-pl">Opcja B (kompromis)</span></strong></td>
+                      <td><span class="t-en"><strong>Two-Speed:</strong> 40 mg &times; 7 d &rarr; 30 mg &times; 6–7 d &rarr; 20 mg &times; 7 d, then <strong>strictly &minus;5 mg/wk</strong> below 20 mg</span><span class="t-pl"><strong>Dwutempowo:</strong> 40 mg &times; 7 dni &rarr; 30 mg &times; 6–7 dni &rarr; 20 mg &times; 7 dni, potem <strong>&#347;ci&#347;le &minus;5 mg/tydz.</strong> poni&#380;ej 20 mg</span></td>
+                      <td><span class="t-en">Steady <strong>40 mg</strong> Xmas; <strong>30 mg</strong> NY; <strong>20 mg</strong> from 3 Jan</span><span class="t-pl">Stabilne <strong>40 mg</strong> &#347;wi&#281;ta; <strong>30 mg</strong> Nowy Rok; <strong>20 mg</strong> od 3 sty</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <ul>
+                  <li>
+                    <span class="t-en"><strong>Written Pause/Step-Back Clause:</strong> Do NOT drop dose if frequency rises &ge;2–3/day over 48 h, visible blood returns, or nocturnal waking worsens—hold/step back 5–10 mg and call acute route.</span>
+                    <span class="t-pl"><strong>Pisemna regu&#322;a pauzy/cofni&#281;cia:</strong> NIE obni&#380;aj dawki, je&#347;li liczba wypr&oacute;&#380;nie&#324; wzro&#347;nie o &ge;2–3/dob&#281; przez 48 h, wr&oacute;ci widoczna krew lub nasil&#261; si&#281; pobudki nocne — wstrzymaj redukcj&#281; / wr&oacute;&#263; o 5–10 mg i skontaktuj si&#281; ze szpitalem.</span>
+                  </li>
+                  <li>
+                    <span class="t-en"><strong>NHS Blue Steroid Emergency Card + sick-day rules</strong> required per NICE NG243.</span>
+                    <span class="t-pl"><strong>Niebieska karta sterydowa NHS (Steroid Emergency Card) + zasady na wypadek infekcji/gor&#261;czki</strong> wg NICE NG243.</span>
+                  </li>
+                </ul>
+              </div>
+            </details>
+            <div class="sources">
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/35416799/" target="_blank" rel="noopener noreferrer"><span class="t-en">Dulai RAND (&ge;24h obs)</span><span class="t-pl">Dulai RAND (&ge;24 h obserwacji)</span></a>
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/40550582/" target="_blank" rel="noopener noreferrer">BSG 2025</a>
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/31562236/" target="_blank" rel="noopener noreferrer"><span class="t-en">BSG 2019 (5 mg/wk)</span><span class="t-pl">BSG 2019 (5 mg/tydz.)</span></a>
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/38714321/" target="_blank" rel="noopener noreferrer"><span class="t-en">ESE 2024 HPA</span><span class="t-pl">ESE 2024 (o&#347; HPA)</span></a>
+              <a class="src-pill" href="https://www.nice.org.uk/guidance/ng243" target="_blank" rel="noopener noreferrer">NICE NG243</a>
+              <a class="src-pill" href="https://www.medicines.org.uk/emc/product/13935/smpc" target="_blank" rel="noopener noreferrer"><span class="t-en">Rinvoq 45 mg SmPC</span><span class="t-pl">ChPL Rinvoq 45 mg (UK)</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ASK 2 -->
+      <article class="card priority-high">
+        <div class="check-row">
+          <input type="checkbox" id="cb-mon-2-topical" data-id="mon-2-topical" />
+          <div class="item-body">
+            <div class="item-head">
+              <label class="item-title" for="cb-mon-2-topical">
+                <span class="t-en">Ask 2: HOLD ALL Mesalazine (5-ASA) — Audit Oral Chart! (Home Budenofalk Only Post-Scope)</span>
+                <span class="t-pl">Pytanie 2: WSTRZYMA&#262; ka&#380;d&#261; mesalazyn&#281; (5-ASA) — sprawd&#378; tabletki! (Budenofalk dopiero po endoskopii)</span>
+              </label>
+              <span class="pill-badge pill-crit"><span class="t-en">Updated Flip!</span><span class="t-pl">Zmiana po 17:18!</span></span>
+            </div>
+            <p class="why-line">
+              <span class="t-en"><strong>CRITICAL CORRECTION:</strong> The burning hospital foam was <strong>mesalazine (5-ASA)</strong> (Salofalk foam holds <strong>6.88 g PG + 100 mg E223 metabisulphite/dose</strong> — 11.5&times; Budenofalk), and true <strong>5-ASA paradoxical colitis (~7–11%)</strong> causes watery Type 7 diarrhoea! <strong>Do NOT retry mesalazine suppositories/foam;</strong> audit chart for ANY <strong>oral mesalazine</strong> (<em>Pentasa, Octasa, Asacol, Salofalk, Mezavant</em>) and hold it. Home-tolerated <strong>Budenofalk 2 mg foam</strong> (sulphite-free) can be retried cautiously <em>only after</em> Tue 22 Dec flexi-sig.</span>
+              <span class="t-pl"><strong>WA&#379;NA KOREKTA:</strong> Piek&#261;c&#261; piank&#261; w szpitalu by&#322;a <strong>mesalazyna (5-ASA)</strong> (pianka Salofalk ma <strong>6,88 g glikolu propylenowego + 100 mg pirosiarczynu sodu E223/dawk&#281;</strong> — 11,5&times; wi&#281;cej ni&#380; Budenofalk), a prawdziwa <strong>nietolerancja 5-ASA (~7–11%)</strong> wywo&#322;uje wodnist&#261; biegunk&#281;! <strong>NIE wznawiaj czopk&oacute;w/pianki mesalazyny;</strong> sprawd&#378; kart&#281; lek&oacute;w pod k&#261;tem <strong>doustnej mesalazyny</strong> (Pentasa, Octasa, Asacol, Salofalk, Mezavant) i wstrzymaj j&#261;. Tolerowany w domu <strong>Budenofalk 2 mg</strong> (bez siarczyn&oacute;w) dopiero ostro&#380;nie <em>po</em> wtorkowej sigmoidoskopii.</span>
+            </p>
+            <div class="say-box">
+              <div class="t-en">
+                <span class="say-label">Say This Politely</span>
+                &ldquo;Just to clarify, the hospital foam that caused severe burning was <strong>mesalazine (5-ASA)</strong>—she previously tolerated <strong>Budenofalk</strong> at home. Could we check she isn't taking any <strong>oral mesalazine</strong> on the drug chart (in case of 5-ASA paradoxical diarrhoea), avoid restarting mesalazine suppositories, and consider cautiously restarting <strong>Budenofalk 2 mg foam</strong> at night <em>after</em> Tuesday's flexi-sig if distal urgency persists?&rdquo;
+              </div>
+              <div class="t-pl">
+                <span class="say-label">O co pytasz (PL)</span>
+                <div class="say-pl-gloss">U&#347;ci&#347;lasz, &#380;e silne pieczenie wywo&#322;a&#322;a <strong>mesalazyna (5-ASA)</strong> (w domu dobrze tolerowa&#322;a <strong>Budenofalk</strong>). Prosisz o sprawdzenie, czy nie dostaje <strong>doustnej mesalazyny</strong> (paradoksalna biegunka po 5-ASA), niepodawanie czopk&oacute;w mesalazyny i ewentualny powr&oacute;t do <strong>Budenofalku</strong> dopiero <em>po</em> wtorkowej sigmoidoskopii.</div>
+                <span class="say-label">Do powiedzenia / pokazania lekarzowi (EN)</span>
+                <div class="say-en-verbatim">&ldquo;Just to clarify, the hospital foam that caused severe burning was <strong>mesalazine (5-ASA)</strong>—she previously tolerated <strong>Budenofalk</strong> at home. Could we check she isn't taking any <strong>oral mesalazine</strong> on the drug chart (in case of 5-ASA paradoxical diarrhoea), avoid restarting mesalazine suppositories, and consider cautiously restarting <strong>Budenofalk 2 mg foam</strong> at night <em>after</em> Tuesday's flexi-sig if distal urgency persists?&rdquo;</div>
+              </div>
+            </div>
+            <details>
+              <summary>
+                <span class="t-en">Excipient Comparison (Salofalk Foam vs Budenofalk Foam)</span>
+                <span class="t-pl">Por&oacute;wnanie sk&#322;adnik&oacute;w pomocniczych (Salofalk vs Budenofalk)</span>
+              </summary>
+              <div class="details-body">
+                <ul>
+                  <li>
+                    <span class="t-en"><strong>Salofalk 1 g foam (2 actuations/dose):</strong> 6.88 g propylene glycol + 100 mg sodium metabisulphite (E223) + cetostearyl alcohol + polysorbate 60 + disodium edetate. Retracted hard-fat 5-ASA suppository until true 5-ASA intolerance is ruled out.</span>
+                    <span class="t-pl"><strong>Pianka Salofalk 1 g (2 dawki/aplikacja):</strong> 6,88 g glikolu propylenowego + 100 mg pirosiarczynu sodu (E223) + alkohol cetostearylowy + polisorbat 60 + wersenian dwusodowy. Czopki z 5-ASA r&oacute;wnie&#380; wstrzymane do czasu wykluczenia nietolerancji mesalazyny.</span>
+                  </li>
+                  <li>
+                    <span class="t-en"><strong>Budenofalk 2 mg foam:</strong> 600.3 mg propylene glycol/dose (sulphite- &amp; edetate-free); wait until post-Tue flexi-sig so mucosal coating/nocturnal counts aren't confounded.</span>
+                    <span class="t-pl"><strong>Pianka Budenofalk 2 mg:</strong> 600,3 mg glikolu propylenowego/dawk&#281; (bez siarczyn&oacute;w i EDTA); zaczekaj do wtorkowej sigmoidoskopii, &#380;eby nie zaburzy&#263; oceny &#347;luz&oacute;wki i nocnych wypr&oacute;&#380;nie&#324;.</span>
+                  </li>
+                </ul>
+              </div>
+            </details>
+            <div class="sources">
+              <a class="src-pill" href="https://www.medicines.org.uk/emc/product/142/smpc" target="_blank" rel="noopener noreferrer"><span class="t-en">Salofalk Foam SmPC</span><span class="t-pl">ChPL Salofalk pianka</span></a>
+              <a class="src-pill" href="https://www.medicines.org.uk/emc/product/237/smpc" target="_blank" rel="noopener noreferrer"><span class="t-en">Budenofalk Foam SmPC</span><span class="t-pl">ChPL Budenofalk pianka</span></a>
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/32013315/" target="_blank" rel="noopener noreferrer"><span class="t-en">Mizuno 5-ASA Intol.</span><span class="t-pl">Mizuno (nietolerancja 5-ASA)</span></a>
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/31865359/" target="_blank" rel="noopener noreferrer"><span class="t-en">Shibuya Budenofalk</span><span class="t-pl">Shibuya (Budenofalk)</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ASK 3 -->
+      <article class="card priority-crit">
+        <div class="check-row">
+          <input type="checkbox" id="cb-mon-3-iviron" data-id="mon-3-iviron" />
+          <div class="item-body">
+            <div class="item-head">
+              <label class="item-title" for="cb-mon-3-iviron">
+                <span class="t-en">Ask 3: Ask ONCE for Ferritin / TSAT (Drop Fight — Outpatient IV Iron If Deferred, Never Oral!)</span>
+                <span class="t-pl">Pytanie 3: Zapytaj RAZ o ferrytyn&#281; / TSAT (nie walcz — wlew ambulatoryjnie je&#347;li odroczy, zero tabletek Fe!)</span>
+              </label>
+              <span class="pill-badge pill-time"><span class="t-en">Ask Once Only</span><span class="t-pl">Tylko 1 pytanie</span></span>
+            </div>
+            <p class="why-line">
+              <span class="t-en"><strong>Why:</strong> Sunday's deferral was clinically defensible pending <code>WBC 18</code> diff/infection clearance. Ask once Monday for ferritin/TSAT (ECCO: &lt;100 &micro;g/L or TSAT &lt;20%)—take inpatient IV iron only if cleared while cannula is in, otherwise log for <strong>outpatient IV iron</strong> (never oral iron!).</span>
+              <span class="t-pl"><strong>Dlaczego:</strong> Niedzielna odmowa by&#322;a medycznie uzasadniona do czasu sprawdzenia rozmazu <code>WBC 18</code> i wykluczenia infekcji. Zapytaj raz w poniedzia&#322;ek o ferrytyn&#281;/TSAT (ECCO: &lt;100 lub TSAT &lt;20%) — wlew teraz tylko po wykluczeniu infekcji; w przeciwnym razie wpis na <strong>wlew ambulatoryjny</strong> (zero tabletek Fe!).</span>
+            </p>
+            <div class="say-box">
+              <div class="t-en">
+                <span class="say-label">Say This Politely</span>
+                &ldquo;Could we add <strong>ferritin and TSAT</strong> to Monday's bloods—and note her for <strong>outpatient IV iron</strong> once settled (rather than oral iron), or inpatient if infection is cleared before the cannula comes out?&rdquo;
+              </div>
+              <div class="t-pl">
+                <span class="say-label">O co pytasz (PL)</span>
+                <div class="say-pl-gloss">Prosisz spokojnie o dopisanie <strong>ferrytyny i TSAT</strong> oraz wpisanie <strong>wlewu &#380;elaza i.v. ambulatoryjnie</strong> po wyciszeniu rzutu (zamiast tabletek), je&#347;li nie podadz&#261; go w szpitalu.</div>
+                <span class="say-label">Do powiedzenia / pokazania lekarzowi (EN)</span>
+                <div class="say-en-verbatim">&ldquo;Could we add <strong>ferritin and TSAT</strong> to Monday's bloods—and note her for <strong>outpatient IV iron</strong> once settled (rather than oral iron), or inpatient if infection is cleared before the cannula comes out?&rdquo;</div>
+              </div>
+            </div>
+            <details>
+              <summary>
+                <span class="t-en">Preparation Pearl (Monofer vs Ferinject)</span>
+                <span class="t-pl">Wskaz&oacute;wka o preparacie (Monofer vs Ferinject)</span>
+              </summary>
+              <div class="details-body">
+                <ul>
+                  <li>
+                    <span class="t-en"><strong>Ferric derisomaltose (Monofer)</strong> carries lower post-infusion hypophosphataemia risk than <strong>ferric carboxymaltose (Ferinject)</strong> (0% vs 28.5%). Either Trust formulary product is fine—just add <strong>serum phosphate</strong> to Week 2 bloods if Ferinject is given.</span>
+                    <span class="t-pl"><strong>Derizomaltoza &#380;elazowa (Monofer)</strong> daje du&#380;o ni&#380;sze ryzyko spadku fosforan&oacute;w (hipofosfatemii) ni&#380; <strong>karboksymaltoza (Ferinject)</strong> (0% vs 28,5%). Oba preparaty ze szpitalnego receptariusza s&#261; dobre — je&#347;li podadz&#261; Ferinject, dopisz <strong>fosforany</strong> do bada&#324; w 2. tygodniu.</span>
+                  </li>
+                </ul>
+              </div>
+            </details>
+            <div class="sources">
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/25518052/" target="_blank" rel="noopener noreferrer"><span class="t-en">ECCO Iron Consensus</span><span class="t-pl">Konsensus ECCO (&#380;elazo)</span></a>
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/31665264/" target="_blank" rel="noopener noreferrer"><span class="t-en">Aksan 2020</span><span class="t-pl">Aksan 2020 (blokada wch&#322;aniania)</span></a>
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/26848182/" target="_blank" rel="noopener noreferrer"><span class="t-en">Lee 2017 (Oral Iron Harm)</span><span class="t-pl">Lee 2017 (szkodliwo&#347;&#263; tabl. Fe)</span></a>
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/40512340/" target="_blank" rel="noopener noreferrer"><span class="t-en">Kochai 2026 (Phosphate)</span><span class="t-pl">Kochai 2026 (fosforany)</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ASK 4 + BEDSIDE LAB CAPTURE -->
+      <article class="card priority-high">
+        <div class="check-row">
+          <input type="checkbox" id="cb-mon-4-labs" data-id="mon-4-labs" />
+          <div class="item-body">
+            <div class="item-head">
+              <label class="item-title" for="cb-mon-4-labs">
+                <span class="t-en">Ask 4: Phone Histopathology for PENDING CMV (IHC/PCR!) + Unblind Labs + Tue 22 Sig Gate</span>
+                <span class="t-pl">Pytanie 4: Telefon do histopatologii o zaleg&#322;e CMV (IHC/PCR!) + liczby z krwi + pr&oacute;g sigmoidoskopii Wt 22</span>
+              </label>
+              <span class="pill-badge pill-crit"><span class="t-en">Chase Mon AM</span><span class="t-pl">Zadzwo&#324; w Pn rano</span></span>
+            </div>
+            <p class="why-line">
+              <span class="t-en"><strong>Why:</strong> Admission <strong>CMV biopsy is still pending on Day 12</strong>. Routine H&amp;E misses ~69% of CMV (detects only <strong>30.6%</strong>)! Verify <strong>IHC/PCR</strong> was ordered (trigger reflex IHC on existing block if omitted), unblind exact numbers (incl. <strong>WBC 18 diff/bands/ALC</strong>), check chart for <strong>oral Mg<sup>2+</sup>/K<sup>+</sup>/lansoprazole</strong>, add quiet <strong>Group &amp; Save</strong>, and book <strong>Tue 22 Dec unprepared flexi-sig</strong> unless CMV clears AND stools fall &lt;10/d.</span>
+              <span class="t-pl"><strong>Dlaczego:</strong> Wyjściowy <strong>wycinek CMV wciąż czeka (12. doba)</strong>. Samo barwienie H&amp;E przeocza ~69% CMV (wykrywa tylko <strong>30,6%</strong>)! Potwierd&#378; <strong>IHC/PCR</strong> (zam&oacute;w refleksyjne IHC na gotowym bloczku, je&#347;li nie zlecono), spisz dok&#322;adne liczby (z <strong>rozmazem WBC 18 / ALC</strong>), sprawd&#378; <strong>doustny Mg<sup>2+</sup>/K<sup>+</sup>/lanzoprazol</strong>, dopisz dyskretnie <strong>Group &amp; Save</strong> i zarezerwuj <strong>kr&oacute;tk&#261; sigmoidoskopi&#281; na wtorek 22 gru</strong>, je&#347;li CMV nie jest ujemne i stolce &ge;10/d.</span>
+            </p>
+            <div class="say-box">
+              <div class="t-en">
+                <span class="say-label">Say This Politely</span>
+                &ldquo;Could we note exact <strong>Hb, albumin, CRP, WBC 18 differential (bands/ALC), K<sup>+</sup>/Mg<sup>2+</sup>/PO<sub>4</sub>, B12/folate, and baseline lipids</strong>—and <strong>phone Histopathology</strong> to check if <strong>CMV IHC/PCR</strong> was requested on her admission biopsy (reflex IHC if not)? Also, could we check the chart for oral Mg/sorbitol K<sup>+</sup>/lansoprazole and book a <strong>Tue 22 Dec unprepared flexi-sig</strong> if CMV is unverified or stools stay &ge;10/day?&rdquo;
+              </div>
+              <div class="t-pl">
+                <span class="say-label">O co pytasz (PL)</span>
+                <div class="say-pl-gloss">Prosisz o dok&#322;adne liczby (<strong>Hb, albuminy, CRP, rozmaz WBC 18/ALC, K<sup>+</sup>/Mg<sup>2+</sup>/PO<sub>4</sub>, B12/foliany, lipidy</strong>), <strong>telefon do histopatologii o CMV IHC/PCR</strong> (refleksyjne z istniej&#261;cego bloczka, je&#347;li nie zlecono), przegl&#261;d lek&oacute;w (Mg<sup>2+</sup>/syropy K<sup>+</sup>/lanzoprazol &rarr; omeprazol) oraz termin <strong>wtorkowej sigmoidoskopii (22 gru)</strong> przy braku wyniku lub stolcach &ge;10/d.</div>
+                <span class="say-label">Do powiedzenia / pokazania lekarzowi (EN)</span>
+                <div class="say-en-verbatim">&ldquo;Could we note exact <strong>Hb, albumin, CRP, WBC 18 differential (bands/ALC), K<sup>+</sup>/Mg<sup>2+</sup>/PO<sub>4</sub>, B12/folate, and baseline lipids</strong>—and <strong>phone Histopathology</strong> to check if <strong>CMV IHC/PCR</strong> was requested on her admission biopsy (reflex IHC if not)? Also, could we check the chart for oral Mg/sorbitol K<sup>+</sup>/lansoprazole and book a <strong>Tue 22 Dec unprepared flexi-sig</strong> if CMV is unverified or stools stay &ge;10/day?&rdquo;</div>
+              </div>
+            </div>
+            <details>
+              <summary>
+                <span class="t-en">CMV Trigger &amp; Why Day 4–5 Type 7 &ne; Drug Failure</span>
+                <span class="t-pl">Kiedy bada&#263; CMV i dlaczego typ 7 w 4.–5. dobie nie oznacza niepowodzenia leku</span>
+              </summary>
+              <div class="details-body">
+                <ul>
+                  <li>
+                    <span class="t-en"><strong>CMV threshold:</strong> Normal CRP does <em>not</em> 100% rule out tissue CMV under IV steroids + JAK1 inhibition. If continuing to improve, no urgent scope needed today—<strong>trigger unprepared flexi-sig + ulcer-edge CMV IHC/tissue PCR</strong> if stools stall &gt;8–10/day past Day 5–7, blood returns, or oral switch rebounds.</span>
+                    <span class="t-pl"><strong>Pr&oacute;g dla CMV:</strong> Prawid&#322;owe CRP na silnych sterydach i inhibitorze JAK1 <em>nie wyklucza w 100%</em> tkankowego zapalenia CMV. Przy dalszej poprawie pilna endoskopia nie jest dziś konieczna — <strong>zrób krótką sigmoidoskopię bez przygotowania + wycinki CMV (IHC/PCR)</strong>, je&#347;li liczba stolc&oacute;w utknie &gt;8–10/dob&#281; po 5.–7. dobie, wr&oacute;ci krew lub nast&#261;pi nawr&oacute;t po przej&#347;ciu na tabletki.</span>
+                  </li>
+                  <li>
+                    <span class="t-en"><strong>Stool-frequency lag:</strong> 60% of UC patients in endoscopic remission still have abnormal stool frequency (Narula 2019); crypt water channels + rectal hypersensitivity take weeks. Verify with Week 2–4 &amp; Week 8 FCP (STRIDE-III).</span>
+                    <span class="t-pl"><strong>Op&oacute;&#378;nienie normalizacji stolc&oacute;w:</strong> 60% chorych na WZJG ju&#380; w remisji endoskopowej nadal ma podwy&#380;szon&#261; cz&#281;sto&#347;&#263; wypr&oacute;&#380;nie&#324; (Narula 2019); regeneracja kana&#322;&oacute;w wodnych i wyciszenie nadwra&#380;liwo&#347;ci odbytnicy trwaj&#261; tygodnie. Ocen&#281; opieraj o kalprotektyn&#281; w 2.–4. i 8. tyg. (STRIDE-III).</span>
+                  </li>
+                  <li>
+                    <span class="t-en"><strong>Upadacitinib cut-offs (SmPC):</strong> Interrupt if ANC &lt;1.0, ALC &lt;0.5, or Hb &lt;80 g/L. Confirm TB/Hep B/Hep C/HIV/VZV screen documented.</span>
+                    <span class="t-pl"><strong>Progi bezpiecze&#324;stwa upadacytynibu (ChPL):</strong> Wstrzyma&#263; lek przy neutrofilach ANC &lt;1,0, limfocytach ALC &lt;0,5 lub Hb &lt;80 g/l. Potwierd&#378; wpisany screening TB / WZW B / WZW C / HIV / VZV.</span>
+                  </li>
+                </ul>
+              </div>
+            </details>
+
+            <!-- LocalStorage Bedside Value Capture -->
+            <div class="lab-grid">
+              <div class="lab-field">
+                <label for="lab-crp"><span class="t-en">CRP Trend (mg/L)</span><span class="t-pl">Trend CRP (mg/l)</span></label>
+                <input id="lab-crp" data-note="lab-crp" data-ph-en="e.g. 64 → 3" data-ph-pl="np. 64 → 3" placeholder="e.g. 64 → 3" />
+              </div>
+              <div class="lab-field">
+                <label for="lab-alb"><span class="t-en">Albumin (g/L, &gt;35)</span><span class="t-pl">Albuminy (g/l, &gt;35)</span></label>
+                <input id="lab-alb" data-note="lab-alb" data-ph-en="e.g. 34" data-ph-pl="np. 34" placeholder="e.g. 34" />
+              </div>
+              <div class="lab-field">
+                <label for="lab-hb"><span class="t-en">Hb (g/L, &ge;80)</span><span class="t-pl">Hb (g/l, &ge;80)</span></label>
+                <input id="lab-hb" data-note="lab-hb" data-ph-en="e.g. 112" data-ph-pl="np. 112" placeholder="e.g. 112" />
+              </div>
+              <div class="lab-field">
+                <label for="lab-iron"><span class="t-en">Ferritin / TSAT</span><span class="t-pl">Ferrytyna / TSAT</span></label>
+                <input id="lab-iron" data-note="lab-iron" data-ph-en="<100 / <20% = IV" data-ph-pl="<100 / <20% = wlew Fe" placeholder="<100 / <20% = IV" />
+              </div>
+              <div class="lab-field">
+                <label for="lab-kmg"><span class="t-en">K+ (&ge;4.0) / Mg2+ (&ge;0.8)</span><span class="t-pl">K+ (&ge;4,0) / Mg2+ (&ge;0,8)</span></label>
+                <input id="lab-kmg" data-note="lab-kmg" data-ph-en="e.g. 4.1 / 0.85" data-ph-pl="np. 4,1 / 0,85" placeholder="e.g. 4.1 / 0.85" />
+              </div>
+              <div class="lab-field">
+                <label for="lab-alc"><span class="t-en">ALC (&ge;0.5) / ANC</span><span class="t-pl">Limf. ALC (&ge;0,5) / ANC</span></label>
+                <input id="lab-alc" data-note="lab-alc" data-ph-en="PJP if <0.6–0.8" data-ph-pl="PJP przy <0,6–0,8" placeholder="PJP if <0.6–0.8" />
+              </div>
+              <div class="lab-field">
+                <label for="lab-cdiff"><span class="t-en">C. diff / MC&amp;S / CMV</span><span class="t-pl">C. diff / posiew / CMV</span></label>
+                <input id="lab-cdiff" data-note="lab-cdiff" data-ph-en="C. diff neg / CMV pending" data-ph-pl="C. diff uj. / CMV w toku" placeholder="C. diff neg / CMV pending" />
+              </div>
+              <div class="lab-field">
+                <label for="lab-ifx"><span class="t-en">Last Infliximab Date</span><span class="t-pl">Data ost. infliksymabu</span></label>
+                <input id="lab-ifx" data-note="lab-ifx" data-ph-en="~4–5 wk ago = triple IS" data-ph-pl="~4–5 tyg. temu = potrójna IS" placeholder="~4–5 wk ago = triple IS" />
+              </div>
+            </div>
+
+            <div class="sources">
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/40965076/" target="_blank" rel="noopener noreferrer"><span class="t-en">Reflex CMV IHC (H&amp;E 31%)</span><span class="t-pl">CMV IHC (H&amp;E tylko 31%)</span></a>
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/42896564/" target="_blank" rel="noopener noreferrer">STRIDE-III 2026</a>
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/32103246/" target="_blank" rel="noopener noreferrer"><span class="t-en">Mourad CMV</span><span class="t-pl">Mourad (CMV)</span></a>
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/29913273/" target="_blank" rel="noopener noreferrer"><span class="t-en">Narula Stool Lag</span><span class="t-pl">Narula (op&oacute;&#378;nienie stolc&oacute;w)</span></a>
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/27930412/" target="_blank" rel="noopener noreferrer"><span class="t-en">Siva Zinc</span><span class="t-pl">Siva (cynk w WZJG)</span></a>
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/38987872/" target="_blank" rel="noopener noreferrer"><span class="t-en">Folate/B12 Safety</span><span class="t-pl">Foliany + B12</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ASK 5 -->
+      <article class="card priority-high">
+        <div class="check-row">
+          <input type="checkbox" id="cb-mon-5-prophylaxis" data-id="mon-5-prophylaxis" />
+          <div class="item-body">
+            <div class="item-head">
+              <label class="item-title" for="cb-mon-5-prophylaxis">
+                <span class="t-en">Ask 5: Prophylaxis &amp; Safety Audit (VTE/LMWH, PJP Nuance, PPI, Shingrix, Ca/Vit D, UPA Plan)</span>
+                <span class="t-pl">Pytanie 5: Przegl&#261;d profilaktyki (HDCz/&#379;ChZZ, PJP, IPP, Shingrix, Ca/Wit. D, plan Rinvoq)</span>
+              </label>
+              <span class="pill-badge pill-high"><span class="t-en">5-Point Check</span><span class="t-pl">5 punkt&oacute;w</span></span>
+            </div>
+            <p class="why-line">
+              <span class="t-en"><strong>Why:</strong> Closes the highest-yield preventable risks of combining high-dose steroids + Upadacitinib 45 mg during the peak 10–30 day post-discharge window.</span>
+              <span class="t-pl"><strong>Dlaczego:</strong> Zamyka najwa&#380;niejsze mo&#380;liwe do zapobie&#380;enia powik&#322;ania po&#322;&#261;czenia wysokich dawek steryd&oacute;w z upadacytynibem 45 mg w kluczowym oknie 10–30 dni po wypisie.</span>
+            </p>
+            <div class="say-box">
+              <div class="t-en">
+                <span class="say-label">Say This Politely</span>
+                &ldquo;Quick safety check given <strong>last infliximab ~4–5 weeks ago + 400 mg/d IV hydrocortisone + Upadacitinib 45 mg</strong>: (1) That's functional <strong>triple immunosuppression</strong> inside the 8–12 wk washout—should we start <strong>co-trimoxazole PJP prophylaxis</strong> (480 mg OD or 960 mg M/W/F, checking B12 before folate for MTHFR) until pred &lt;20 mg &amp; &gt;12 wks post-IFX? (2) Confirm daily <strong>LMWH</strong> + discuss 2–4 wk post-discharge LMWH; (3) Confirm <strong>PPI stop date</strong> + <strong>Ca/Vit D</strong> + <strong>Shingrix (&ge;18 yrs JAKi, Sept 2025)</strong> &amp; <strong>DEXA</strong> on GP letter?&rdquo;
+              </div>
+              <div class="t-pl">
+                <span class="say-label">O co pytasz (PL)</span>
+                <div class="say-pl-gloss">Szybki przegl&#261;d przy <strong>IFX ~4–5 tyg. temu + 400 mg/d HC i.v. + UPA 45 mg</strong>: (1) to funkcjonalna <strong>potr&oacute;jna immunosupresja</strong> — czy w&#322;&#261;czy&#263; <strong>kotrimoksazol (PJP)</strong> do zej&#347;cia pred &lt;20 mg i po 12 tyg. po IFX (B12 przed folianami przy MTHFR)?; (2) <strong>HDCz</strong> teraz i ew. 2–4 tyg. po wypisie; (3) <strong>IPP</strong> z dat&#261; ko&#324;ca + <strong>Ca/Wit. D</strong> + wpis <strong>Shingrix&reg; (&ge;18 lat)</strong> i <strong>DEXA</strong> dla GP.</div>
+                <span class="say-label">Do powiedzenia / pokazania lekarzowi (EN)</span>
+                <div class="say-en-verbatim">&ldquo;Quick safety check given <strong>last infliximab ~4–5 weeks ago + 400 mg/d IV hydrocortisone + Upadacitinib 45 mg</strong>: (1) That's functional <strong>triple immunosuppression</strong> inside the 8–12 wk washout—should we start <strong>co-trimoxazole PJP prophylaxis</strong> (480 mg OD or 960 mg M/W/F, checking B12 before folate for MTHFR) until pred &lt;20 mg &amp; &gt;12 wks post-IFX? (2) Confirm daily <strong>LMWH</strong> + discuss 2–4 wk post-discharge LMWH; (3) Confirm <strong>PPI stop date</strong> + <strong>Ca/Vit D</strong> + <strong>Shingrix (&ge;18 yrs JAKi, Sept 2025)</strong> &amp; <strong>DEXA</strong> on GP letter?&rdquo;</div>
+              </div>
+            </div>
+            <details>
+              <summary>
+                <span class="t-en">Exact Clinical Nuances (VTE, PJP, Shingrix, UPA 16w &amp; 30 mg)</span>
+                <span class="t-pl">Kluczowe szczeg&oacute;&#322;y kliniczne (&#379;ChZZ, PJP, Shingrix, Rinvoq 16 tyg. i 30 mg)</span>
+              </summary>
+              <div class="details-body">
+                <ul>
+                  <li>
+                    <span class="t-en"><strong>VTE:</strong> Inpatient LMWH is mandatory even with rectal bleeding. Note: <em>MTHFR</em> is NOT clinical thrombophilia (ACMG)—base post-discharge LMWH strictly on stacked clinical triggers (active UC + &gt;7 d stay + high-dose steroids + JAKi + low albumin if present).</span>
+                    <span class="t-pl"><strong>Profilaktyka zakrzepicy (&#379;ChZZ):</strong> Szpitalna heparyna drobnocz&#261;steczkowa (HDCz) jest obowi&#261;zkowa nawet przy krwawieniu z jelita. Uwaga: warianty <em>MTHFR</em> NIE s&#261; trombofili&#261; (ACMG) — decyzj&#281; o przed&#322;u&#380;eniu HDCz po wypisie opieraj o realne czynniki (aktywny rzut + pobyt &gt;7 dni + wysokie sterydy + JAKi + ewentualnie niskie albuminy).</span>
+                  </li>
+                  <li>
+                    <span class="t-en"><strong>PJP (ECCO Exact Rule):</strong> Mandatory on <strong>triple immunosuppression</strong> (&ge;20 mg pred); <em>may be considered</em> on dual therapy—especially if last infliximab was <strong>&lt;8–12 weeks ago</strong> (functional triple!) or <strong>ALC &lt;0.6–0.8</strong>. If started, co-prescribe folate (after B12 check) because trimethoprim inhibits DHFR; stop when pred &lt;20 mg.</span>
+                    <span class="t-pl"><strong>Profilaktyka PJP (dok&#322;adna regu&#322;a ECCO):</strong> Obowi&#261;zkowa przy <strong>potr&oacute;jnej immunosupresji</strong> (z prednizolonem &ge;20 mg); do rozwa&#380;enia przy podw&oacute;jnej — szczeg&oacute;lnie je&#347;li ostatni infliksymab by&#322; <strong>&lt;8–12 tyg. temu</strong> (okres wyp&#322;ukiwania = funkcjonalnie potr&oacute;jna!) lub <strong>ALC &lt;0,6–0,8</strong>. Je&#347;li w&#322;&#261;cz&#261; kotrimoksazol, dodaj os&#322;on&#281; folianami (po sprawdzeniu B12), bo trimetoprim blokuje DHFR; odstaw, gdy prednizolon zejdzie &lt;20 mg.</span>
+                  </li>
+                  <li>
+                    <span class="t-en"><strong>PPI:</strong> Confirmed zero Upadacitinib interaction (SmPC &sect;4.5); MUST have a stop date when steroids finish (<em>C. diff</em> risk).</span>
+                    <span class="t-pl"><strong>IPP (os&#322;ona &#380;o&#322;&#261;dka):</strong> Potwierdzony brak interakcji z upadacytynibem (ChPL &sect;4.5); MUSI mie&#263; wpisan&#261; dat&#281; zako&#324;czenia wraz z ko&#324;cem steryd&oacute;w (ryzyko <em>C. diff</em>).</span>
+                  </li>
+                  <li>
+                    <span class="t-en"><strong>Shingrix&reg;:</strong> Non-live 2-dose vaccine (8 wks–6 mos apart), NHS-eligible for <strong>all &ge;18 yrs severely immunosuppressed (incl. JAKi) since 1 Sept 2025</strong> (Green Book Ch 28a). Give post-discharge once settled &amp; pred &le;10 mg. Never live Zostavax; never pause Upadacitinib.</span>
+                    <span class="t-pl"><strong>Szczepionka przeciw p&oacute;&#322;pa&#347;cowi Shingrix&reg; (nie&#380;ywa, rekombinowana):</strong> 2 dawki (odst&#281;p 8 tyg.–6 mies.), od <strong>1 wrze&#347;nia 2025 r.</strong> refundowana przez NHS dla <strong>wszystkich doros&#322;ych &ge;18 lat z ci&#281;&#380;k&#261; immunosupresj&#261; (w tym na JAKi)</strong> (Green Book rozdz. 28a). Podaj po wypisie po ustabilizowaniu i zej&#347;ciu ze steryd&oacute;w &le;10 mg. Nigdy &#380;ywej szczepionki Zostavax; nie przerywaj upadacytynibu.</span>
+                  </li>
+                  <li>
+                    <span class="t-en"><strong>Upadacitinib Pathway:</strong> Swallow whole (never crush/split); zero grapefruit/St John's Wort; avoid GP <strong>clarithromycin</strong>; non-oestrogen contraception during therapy + 4 wks after. Book <strong>Week 6–7 bloods + FCP</strong> before Week 8 (Thu Week 8) to decide <strong>16-week extended 45 mg induction</strong> (59.1% rescue response) and <strong>30 mg vs 15 mg maintenance</strong> (53.6% vs 40.4% remission; licensed for high disease burden without MHRA exclusions).</span>
+                    <span class="t-pl"><strong>&#346;cie&#380;ka upadacytynibu:</strong> Po&#322;yka&#263; w ca&#322;o&#347;ci (nie kruszy&#263;/nie dzieli&#263;); zero grejpfruta i dziurawca; unikaj u GP antybiotyku <strong>klarytromycyny</strong>; skuteczna antykoncepcja (najlepiej bez estrogen&oacute;w z uwagi na &#379;ChZZ) w trakcie leczenia + 4 tyg. po. Zarezerwuj <strong>badania krwi + kalprotektyn&#281; w 6.–7. tyg.</strong> przed 8. tygodniem (czw. 8. tydzień), by zdecydowa&#263; o <strong>przed&#322;u&#380;onej 16-tyg. indukcji 45 mg</strong> (59,1% odpowiedzi) oraz <strong>dawce podtrzymuj&#261;cej 30 mg vs 15 mg</strong> (53,6% vs 40,4% remisji; 30 mg dopuszczone przy ci&#281;&#380;kim przebiegu bez przeciwwskaza&#324; MHRA).</span>
+                  </li>
+                </ul>
+              </div>
+            </details>
+            <div class="sources">
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/34453143/" target="_blank" rel="noopener noreferrer"><span class="t-en">Olivera VTE</span><span class="t-pl">Olivera (&#379;ChZZ)</span></a>
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/23288205/" target="_blank" rel="noopener noreferrer"><span class="t-en">ACMG MTHFR</span><span class="t-pl">ACMG (MTHFR)</span></a>
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/42417116/" target="_blank" rel="noopener noreferrer"><span class="t-en">ECCO Infections 2026</span><span class="t-pl">ECCO Zaka&#380;enia 2026</span></a>
+              <a class="src-pill" href="https://www.gov.uk/government/publications/shingles-herpes-zoster-the-green-book-chapter-28a" target="_blank" rel="noopener noreferrer"><span class="t-en">UKHSA Ch 28a (Shingrix)</span><span class="t-pl">UKHSA 28a (Shingrix &ge;18)</span></a>
+              <a class="src-pill" href="https://www.nice.org.uk/guidance/ta856" target="_blank" rel="noopener noreferrer">NICE TA856</a>
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/38010661/" target="_blank" rel="noopener noreferrer"><span class="t-en">Panaccione 16-wk</span><span class="t-pl">Panaccione (16 tyg.)</span></a>
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/37683686/" target="_blank" rel="noopener noreferrer"><span class="t-en">Vermeire 30 vs 15 mg</span><span class="t-pl">Vermeire (30 vs 15 mg)</span></a>
+              <a class="src-pill" href="https://www.nogg.org.uk/full-guideline" target="_blank" rel="noopener noreferrer"><span class="t-en">NOGG Bone</span><span class="t-pl">NOGG (ko&#347;ci / DEXA)</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ASK 6 -->
+      <article class="card priority-crit">
+        <div class="check-row">
+          <input type="checkbox" id="cb-mon-6-escalation" data-id="mon-6-escalation" />
+          <div class="item-body">
+            <div class="item-head">
+              <label class="item-title" for="cb-mon-6-escalation">
+                <span class="t-en">Ask 6: Call Tertiary IBD Centre MONDAY + Bank-Holiday SDEC Route &amp; Booked Jan Follow-Up</span>
+                <span class="t-pl">Pytanie 6: Telefon do Tertiary IBD Centre W PONIEDZIA&#321;EK + SDEC na &#347;wi&#281;ta i kontrola w styczniu</span>
+              </label>
+              <span class="pill-badge pill-crit"><span class="t-en">Holiday Safety Net</span><span class="t-pl">Siatka bezpiecze&#324;stwa</span></span>
+            </div>
+            <p class="why-line">
+              <span class="t-en"><strong>Why:</strong> Specialist laparoscopic colectomy cannot be promised on a DGH's <strong>24–27 Dec general CEPOD rota</strong>, and the local IBD helpline closes <strong>25–28 Dec &amp; 1 Jan</strong>. Notify <strong>Tertiary IBD Monday</strong> for calm <strong>Wed 23 Dec</strong> transfer contingency if Tuesday stalls; reserve <strong>Hospital Martha's Rule / Call For Concern line</strong> strictly for unrecognised acute deterioration.</span>
+              <span class="t-pl"><strong>Dlaczego:</strong> Planowej laparoskopowej kolektomii nie da si&#281; zagwarantowa&#263; na og&oacute;lnym dy&#380;urze CEPOD <strong>24–27 gru</strong>, a lokalna infolinia IBD jest zamkni&#281;ta <strong>25–28 gru i 1 sty</strong>. Zadzwo&#324;cie do <strong>Tertiary IBD w poniedzia&#322;ek</strong> (bezpieczny transfer <strong>&#347;r 23 gru</strong> przy braku poprawy we wtorek); <strong>Martha's Rule / Call For Concern</strong> zostaw wy&#322;&#261;cznie na nierozpoznane ostre pogorszenie.</span>
+            </p>
+            <div class="say-box">
+              <div class="t-en">
+                <span class="say-label">Say This Politely</span>
+                &ldquo;Given Day 12 on 400 mg/d IV hydrocortisone and the 24–27 Dec holiday rota, could we make a quick consultant-to-consultant call to <strong>Tertiary IBD MDT on Monday</strong> so we have a smooth Wed 23 Dec transfer option if Tuesday stalls? And if discharged safely, could we have <strong>7–14 days SDEC/AMU open access</strong>, printed January blood/FCP forms, and a named 2–4 week IBD review?&rdquo;
+              </div>
+              <div class="t-pl">
+                <span class="say-label">O co pytasz (PL)</span>
+                <div class="say-pl-gloss">Prosisz o konsultacj&#281; telefoniczn&#261; lekarzy z <strong>Tertiary IBD MDT ju&#380; w poniedzia&#322;ek</strong> (rezerwowy transfer w &#347;rod&#281; 23 gru przed &#347;wi&#281;tami) oraz przy bezpiecznym wypisie o <strong>SDEC/AMU (7–14 dni)</strong>, wydrukowane skierowania na stycze&#324; i wizyt&#281; IBD za 2–4 tyg.</div>
+                <span class="say-label">Do powiedzenia / pokazania lekarzowi (EN)</span>
+                <div class="say-en-verbatim">&ldquo;Given Day 12 on 400 mg/d IV hydrocortisone and the 24–27 Dec holiday rota, could we make a quick consultant-to-consultant call to <strong>Tertiary IBD MDT on Monday</strong> so we have a smooth Wed 23 Dec transfer option if Tuesday stalls? And if discharged safely, could we have <strong>7–14 days SDEC/AMU open access</strong>, printed January blood/FCP forms, and a named 2–4 week IBD review?&rdquo;</div>
+              </div>
+            </div>
+            <div class="sources">
+              <a class="src-pill" href="https://ibduk.org/ibd-standards" target="_blank" rel="noopener noreferrer"><span class="t-en">IBD UK Standards</span><span class="t-pl">Standardy IBD UK</span></a>
+              <a class="src-pill" href="https://ibduk.org/ibd-standards" target="_blank" rel="noopener noreferrer"><span class="t-en">NHS Gastro</span><span class="t-pl">Gastrologia NHS</span></a>
+              <a class="src-pill" href="https://www.nhs.uk/conditions/ulcerative-colitis/" target="_blank" rel="noopener noreferrer"><span class="t-en">Tertiary IBD Centre Tertiary IBD</span><span class="t-pl">O&#347;rodek IBD Tertiary IBD Centre</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION C: BEFORE DISCHARGE (TARGET TUE 22 DEC) -->
+    <section id="sec-discharge">
+      <div class="sec-header">
+        <h2>
+          <span class="t-en">C. Before Walking Off the Ward (TTO &amp; Paperwork Gate — Target Wed 23 Dec / 48 h Obs)</span>
+          <span class="t-pl">C. Przed wyj&#347;ciem z oddzia&#322;u (Leki wypisowe TTO i dokumenty — cel &#346;r 23 gru / po 48 h obs.)</span>
+        </h2>
+        <span class="sec-tag amber"><span class="t-en">Physical Check</span><span class="t-pl">Sprawd&#378; w r&#281;ku</span></span>
+      </div>
+
+      <article class="card priority-crit">
+        <div class="check-row">
+          <input type="checkbox" id="cb-dis-rinvoq" data-id="dis-rinvoq" />
+          <div class="item-body">
+            <div class="item-head">
+              <label class="item-title" for="cb-dis-rinvoq">
+                <span class="t-en">&ge;4 Weeks of Upadacitinib (Rinvoq) 45 mg PHYSICALLY IN HAND + Homecare Registered</span>
+                <span class="t-pl">Zapas &ge;4 tyg. upadacytynibu (Rinvoq) 45 mg FIZYCZNIE W R&#280;KU + zarejestrowany homecare</span>
+              </label>
+              <span class="pill-badge pill-crit">
+                <span class="t-en">Local Chemists Don't Stock It</span>
+                <span class="t-pl">Brak w zwyk&#322;ych aptekach</span>
+              </span>
+            </div>
+            <p class="why-line">
+              <span class="t-en">Hospital/homecare-only in the UK. Count the physical tablets/boxes and confirm homecare delivery date before leaving the ward.</span>
+              <span class="t-pl">W UK Rinvoq wydaje wy&#322;&#261;cznie szpital lub <strong>szpitalna dostawa leków do domu (homecare — niedostępny w zwykłych aptekach)</strong>. Policz pude&#322;ka/tabletki i potwierd&#378; dat&#281; pierwszej dostawy homecare przed opuszczeniem oddzia&#322;u.</span>
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card priority-high">
+        <div class="check-row">
+          <input type="checkbox" id="cb-dis-tto" data-id="dis-tto" />
+          <div class="item-body">
+            <div class="item-head">
+              <label class="item-title" for="cb-dis-tto">
+                <span class="t-en">Full TTO Meds + Dated Taper + Pause Rule + Steroid Emergency Card</span>
+                <span class="t-pl">Komplet lek&oacute;w wypisowych (TTO) + rozpiska z datami + regu&#322;a pauzy + niebieska karta sterydowa NHS</span>
+              </label>
+            </div>
+            <p class="why-line">
+              <span class="t-en">Verify: enough <strong>prednisolone 5 mg</strong> tablets for full calendar-dated taper, written pause/step-back clause, <strong>NHS Blue Steroid Card</strong>, <strong>PPI</strong> (with stop date), <strong>Ca + Vit D</strong>, <strong>topical foam/suppositories</strong>, and <strong>LMWH</strong> (if prescribed).</span>
+              <span class="t-pl">Sprawd&#378;: wystarczaj&#261;ca liczba tabletek <strong>prednizolonu 5 mg</strong> na ca&#322;y schemat z datami, pisemna regu&#322;a pauzy/cofni&#281;cia w karcie wypisowej (EDS), <strong>niebieska karta sterydowa NHS</strong>, <strong>IPP</strong> (z dat&#261; odstawienia), <strong>wap&#324; + wit. D</strong>, <strong>pianka/czopki doodbytnicze</strong> oraz <strong>zastrzyki HDCz</strong> (je&#347;li zlecono).</span>
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card priority-high">
+        <div class="check-row">
+          <input type="checkbox" id="cb-dis-forms" data-id="dis-forms" />
+          <div class="item-body">
+            <div class="item-head">
+              <label class="item-title" for="cb-dis-forms">
+                <span class="t-en">Printed Jan Blood Forms + Stool FCP Pot + Named 2–4 wk IBD Clinic + GP Letter (Shingrix &amp; DEXA)</span>
+                <span class="t-pl">Wydrukowane skierowania na stycze&#324; + pojemnik na kalprotektyn&#281; + wizyta IBD za 2–4 tyg. + list do GP (Shingrix i DEXA)</span>
+              </label>
+            </div>
+            <p class="why-line">
+              <span class="t-en">Do not leave &ldquo;GP to arrange&rdquo; vague. Leave with printed Week 2–4 blood form (FBC/U&amp;Es/LFTs/CRP/Albumin + phosphate if Ferinject), FCP stool pot + form, and booked early IBD review before Week 8 (Thu Week 8).</span>
+              <span class="t-pl">Nie zostawiaj niejasnego &bdquo;GP to arrange&rdquo;. Wyjd&#378; z wydrukowanym skierowaniem na krew na 2.–4. tydzie&#324; (morfologia/jonogram/pr&oacute;by w&#261;trobowe/CRP/albuminy + fosforany po Ferinject), pojemnikiem i drukiem na <strong>kalprotektyn&#281; w kale</strong> oraz um&oacute;wion&#261; wizyt&#261; IBD przed 8. tygodniem (czw. 8. tydzień).</span>
+            </p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION D: FOOD, HYDRATION & REINTRODUCTION -->
+    <section id="sec-food">
+      <div class="sec-header">
+        <h2>
+          <span class="t-en">D. What You Control Directly (Zero-Number Food &amp; Hydration)</span>
+          <span class="t-pl">D. Co kontrolujecie sami (Dieta bez liczenia kalorii i nawodnienie)</span>
+        </h2>
+        <span class="sec-tag teal"><span class="t-en">Phase 1 &rarr; 3</span><span class="t-pl">Etap 1 &rarr; 3</span></span>
+      </div>
+
+      <article class="card priority-teal">
+        <div class="check-row">
+          <input type="checkbox" id="cb-food-p1" data-id="food-p1" />
+          <div class="item-body">
+            <div class="item-head">
+              <label class="item-title" for="cb-food-p1">
+                <span class="t-en">Phase 1 Now (Bristol Type 7): 4–5 Warm Low-Fat Protein Mini-Feeds + Fresh Starches Only</span>
+                <span class="t-pl">Etap 1 teraz (typ 7 w skali bristolskiej): 4–5 ma&#322;ych ciep&#322;ych chudych posi&#322;k&oacute;w bia&#322;kowych + tylko &#347;wie&#380;a skrobia</span>
+              </label>
+            </div>
+            <p class="why-line">
+              <span class="t-en"><strong>Keep:</strong> Soft eggs, slow-cooked skinless pulled chicken, flaky white fish, unflavoured whey isolate + collagen peptides (paired with complete protein), <strong>fresh warm</strong> white rice / rice flakes + pinch salt + tiny maple drizzle, <strong>fresh warm</strong> peeled potatoes. <strong>Avoid:</strong> Hospital soups/emulsifiers (CMC/P80/carrageenan), <strong>cooled/reheated rice or mash</strong> (2.5&times; resistant starch RS3), fat/butter/salmon (70-min gastrocolic surge), ice-cold drinks, Inka/chicory, Lactofree milk, flaxseed hulls.</span>
+              <span class="t-pl"><strong>Trzymaj:</strong> mi&#281;kkie jajka, wolno gotowany szarpany kurczak bez sk&oacute;ry, chuda bia&#322;a ryba, czysty izolat bia&#322;ka serwatkowego + kolagen (zawsze z pe&#322;nowarto&#347;ciowym bia&#322;kiem), <strong>&#347;wie&#380;o ugotowany ciep&#322;y</strong> bia&#322;y ry&#380; / p&#322;atki ry&#380;owe ze szczypt&#261; soli i kropl&#261; syropu klonowego, <strong>&#347;wie&#380;e ciep&#322;e</strong> obrane ziemniaki. <strong>Unikaj:</strong> szpitalnych zup z emulgatorami (CMC/P80/karagen), <strong>skrobi opornej po sch&#322;odzeniu i odgrzaniu</strong> (2,5&times; wi&#281;cej RS3), t&#322;uszczu/mas&#322;a/&#322;ososia (op&oacute;&#378;niony skurcz jelit po 70 min), zimnych napoj&oacute;w, Inki (cykoria), mleka Lactofree i &#322;usek siemienia lnianego.</span>
+            </p>
+            <div class="sources">
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/36739756/" target="_blank" rel="noopener noreferrer">ESPEN 2023</a>
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/26693746/" target="_blank" rel="noopener noreferrer"><span class="t-en">RS3 Cooling</span><span class="t-pl">Skrobia oporna RS3</span></a>
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/583043/" target="_blank" rel="noopener noreferrer"><span class="t-en">Fat Gastrocolic</span><span class="t-pl">Odruch &#380;o&#322;&#261;dkowo-okr&#281;&#380;niczy</span></a>
+              <a class="src-pill" href="https://www.crohnsandcolitis.org.uk/info-support/information-about-crohns-and-colitis/all-information-about-crohns-and-colitis/living-with-crohns-or-colitis/food" target="_blank" rel="noopener noreferrer"><span class="t-en">CCUK Food Guide</span><span class="t-pl">Poradnik diety CCUK</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card priority-teal">
+        <div class="check-row">
+          <input type="checkbox" id="cb-food-ors" data-id="food-ors" />
+          <div class="item-body">
+            <div class="item-head">
+              <label class="item-title" for="cb-food-ors">
+                <span class="t-en">Hydration: UK Dioralyte / WHO-Profile ORS (Contains K<sup>+</sup>) &mdash; NOT St Mark's Mix</span>
+                <span class="t-pl">Nawodnienie: doustny p&#322;yn nawadniaj&#261;cy Dioralyte / WHO (z potasem K<sup>+</sup>) &mdash; NIE roztw&oacute;r St Mark's</span>
+              </label>
+            </div>
+            <p class="why-line">
+              <span class="t-en">Sip lukewarm <strong>Dioralyte (240 mOsm/L, K<sup>+</sup> 20 mmol/L)</strong> slowly while on IV HC with low/normal K<sup>+</sup>. <strong>CRITICAL: Once IV HC stops &amp; K<sup>+</sup> &ge;4.5–4.8 mmol/L OR co-trimoxazole starts</strong> (blocks renal K<sup>+</sup> excretion), switch to <strong>K<sup>+</sup>-free isotonic ORS</strong> (1 L water + &frac12; tsp salt + 4–6 tsp glucose; St Mark's profile). Never DIY LoSalt/KCl unsupervised.</span>
+              <span class="t-pl">Popijaj powoli letni <strong>Dioralyte (240 mOsm/l, K<sup>+</sup> 20 mmol/l)</strong> przy niskim/normalnym potasie na HC i.v. <strong>WA&#379;NE: Po odstawieniu HC i.v. oraz przy K<sup>+</sup> &ge;4,5–4,8 lub po w&#322;&#261;czeniu kotrimoksazolu</strong> (zatrzymuje potas!), przejd&#378; na <strong>ORS bez potasu</strong> (1 l wody + &frac12; &#322;y&#380;eczki soli + 4–6 &#322;y&#380;eczek glukozy; profil St Mark's). Nigdy samodzielnie soli potasowej LoSalt!</span>
+            </p>
+            <div class="sources">
+              <a class="src-pill" href="https://www.who.int/publications/i/item/WHO-FCH-CAH-06.1" target="_blank" rel="noopener noreferrer"><span class="t-en">WHO ORS Manual</span><span class="t-pl">Podr&#281;cznik ORS (WHO)</span></a>
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/24184676/" target="_blank" rel="noopener noreferrer"><span class="t-en">Singh SGLT1</span><span class="t-pl">Singh (transport SGLT1)</span></a>
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/35300464/" target="_blank" rel="noopener noreferrer"><span class="t-en">Nightingale St Mark's</span><span class="t-pl">Nightingale (St Mark's)</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card priority-teal">
+        <div class="check-row">
+          <input type="checkbox" id="cb-food-ladder" data-id="food-ladder" />
+          <div class="item-body">
+            <div class="item-head">
+              <label class="item-title" for="cb-food-ladder">
+                <span class="t-en">Wait Until Stabilised (Home Week 1–4): Stool-Driven Ladder + Lab-Guided Folate/B12/Zinc</span>
+                <span class="t-pl">Zaczekaj do stabilizacji (dom, tyg. 1–4): drabinka wg stolc&oacute;w + foliany/B12/cynk wg wynik&oacute;w</span>
+              </label>
+            </div>
+            <p class="why-line">
+              <span class="t-en"><strong>Phase 2 (Type 6 mushy, &lt;6–8/d, 0% blood for 24–48 h):</strong> Test 1 at a time—&frac13;–&frac12; <em>well-ripe</em> mashed banana, peeled stewed apple, peeled carrot pur&eacute;e, small poached salmon, white sourdough, tiny 100% strained flaxseed gel (zero husks). <strong>Phase 3 (Type 5–4 outpatient):</strong> Restore Lactofree, weak Inka, remission <code>2.0</code> anchors; only then discuss psyllium/butyrate/probiotics. <strong>Skip:</strong> L-glutamine &amp; fish oil pills (negative Cochrane RCTs).</span>
+              <span class="t-pl"><strong>Etap 2 (typ 6 papkowaty, &lt;6–8/dob&#281;, 0% krwi przez 24–48 h):</strong> Testuj pojedynczo — &frac13;–&frac12; <em>mocno dojrza&#322;ego</em> rozgniecionego banana, obrane duszone jab&#322;ko, pur&eacute;e z obranej marchewki, ma&#322;a porcja gotowanego &#322;ososia, jasny chleb na zakwasie, 1–2 &#322;y&#380;ki w 100% przecedzonego &#380;elu z ca&#322;ego siemienia (zero &#322;usek). <strong>Etap 3 (typ 5–4 w domu):</strong> Powr&oacute;t do Lactofree, s&#322;abej Inki i remisji; dopiero wtedy babka jajowata / ma&#347;lan sodu / probiotyki po zgodzie lekarza. <strong>Pomi&#324;:</strong> L-glutamin&#281; i kapsu&#322;ki omega-3 (negatywne badania Cochrane).</span>
+            </p>
+            <div class="sources">
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/11522739/" target="_blank" rel="noopener noreferrer"><span class="t-en">Rabbani Pectin</span><span class="t-pl">Rabbani (pektyny)</span></a>
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/10022641/" target="_blank" rel="noopener noreferrer"><span class="t-en">Psyllium Remission</span><span class="t-pl">Babka jajowata (remisja)</span></a>
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/26853855/" target="_blank" rel="noopener noreferrer"><span class="t-en">Glutamine Neg RCT</span><span class="t-pl">Glutamina (brak efektu)</span></a>
+              <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/17636844/" target="_blank" rel="noopener noreferrer"><span class="t-en">Omega-3 Neg RCT</span><span class="t-pl">Omega-3 kapsu&#322;ki (brak efektu)</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION E: HARD DO NOT TAKE LIST -->
+    <section id="sec-redlines">
+      <div class="sec-header">
+        <h2>
+          <span class="t-en">E. HARD DO NOT TAKE RIGHT NOW (Inpatient &amp; Upadacitinib 45 mg Red Lines)</span>
+          <span class="t-pl">E. ZAKAZANE TERAZ (Twarde czerwone linie w szpitalu i na upadacytynibie 45 mg)</span>
+        </h2>
+        <span class="sec-tag red"><span class="t-en">Strictly Forbidden</span><span class="t-pl">&#346;ci&#347;le zakazane</span></span>
+      </div>
+
+      <div class="red-card">
+        <div style="font-size: 13px; font-weight: 700; color: var(--red);">
+          <span class="t-en">Zero unprescribed OTC pills, herbs, probiotics, or iron without ward pharmacist + consultant approval.</span>
+          <span class="t-pl">Zero leków bez recepty, ziół, probiotyków ani żelaza w tabletkach bez wyraźnej zgody farmaceuty oddziałowego i lekarza prowadzącego.</span>
+        </div>
+        <div class="red-grid">
+          <div class="red-item">
+            <span class="t-en"><strong>1. Loperamide (Imodium) / Codeine</strong>Toxic megacolon, ileus &amp; masks flare deterioration.</span>
+            <span class="t-pl"><strong>1. Loperamid (Imodium / Stoperan) i kodeina</strong>Grozi toksycznym rozd&#281;ciem okr&#281;&#380;nicy (megacolon toxicum), niedro&#380;no&#347;ci&#261; i maskuje pogorszenie rzutu.</span>
+          </div>
+          <div class="red-item">
+            <span class="t-en"><strong>2. Oral Iron Tablets</strong>Unabsorbed iron drives mucosal ROS &amp; colitis worsening &rarr; IV iron only.</span>
+            <span class="t-pl"><strong>2. &#379;elazo w tabletkach</strong>Niewch&#322;oni&#281;te &#380;elazo nasila stres oksydacyjny i zapalenie jelita &rarr; wy&#322;&#261;cznie wlew do&#380;ylny.</span>
+          </div>
+          <div class="red-item">
+            <span class="t-en"><strong>3. NSAIDs (Ibuprofen, Naproxen, Diclofenac)</strong>17–28% rapid UC relapse in 9 days. Paracetamol only if charted.</span>
+            <span class="t-pl"><strong>3. NLPZ (ibuprofen, naproksen, diklofenak, ketoprofen)</strong>17–28% szybkich nawrot&oacute;w WZJG w 9 dni. Przeciwb&oacute;lowo tylko paracetamol ze zlecenia.</span>
+          </div>
+          <div class="red-item">
+            <span class="t-en"><strong>4. Live Probiotics (S. boulardii, Lactobacillus, Raw Kefir)</strong>Invasive fungaemia / bacteraemia across ulcerated gut + IV line.</span>
+            <span class="t-pl"><strong>4. &#379;ywe probiotyki (S. boulardii / Enterol, Lactobacillus, niepasteryzowany kefir)</strong>Ryzyko inwazyjnych zaka&#380;e&#324; grzybiczych i bakteryjnych krwi (sepsy) przez owrzodzia&#322;e jelito i wenflon.</span>
+          </div>
+          <div class="red-item">
+            <span class="t-en"><strong>5. Curcumin / Piperine / CurQD</strong>CYP3A4/P-gp overdose on UPA 45 mg + antiplatelet bleeding risk.</span>
+            <span class="t-pl"><strong>5. Kurkumina / piperyna / CurQD</strong>Hamuj&#261; CYP3A4/P-gp (ryzyko przedawkowania upadacytynibu 45 mg) + dzia&#322;aj&#261; przeciwp&#322;ytkowo (krwawienie).</span>
+          </div>
+          <div class="red-item">
+            <span class="t-en"><strong>6. Qing Dai / Indigo Naturalis</strong>Life-threatening pulmonary arterial hypertension (PAH) &amp; liver injury.</span>
+            <span class="t-pl"><strong>6. Qing Dai / Indigo Naturalis</strong>Gro&#378;ne dla &#380;ycia t&#281;tnicze nadci&#347;nienie p&#322;ucne (TNP) i uszkodzenie w&#261;troby — nigdy nie stosowa&#263;.</span>
+          </div>
+          <div class="red-item">
+            <span class="t-en"><strong>7. Grapefruit, Seville Oranges, Pomelo &amp; St John's Wort</strong>Strict Upadacitinib CYP3A4 contraindications (+75% overdose vs &minus;60% failure). Also avoid GP <em>clarithromycin</em>.</span>
+            <span class="t-pl"><strong>7. Grejpfrut, pomara&#324;cza gorzka, pomelo i dziurawiec</strong>Bezwzgl&#281;dne interakcje CYP3A4 z upadacytynibem (+75% st&#281;&#380;enia vs &minus;60% utrata dzia&#322;ania). Unikaj te&#380; <em>klarytromycyny</em> od GP.</span>
+          </div>
+          <div class="red-item">
+            <span class="t-en"><strong>8. Alcohol &amp; Caffeine</strong>Tight-junction injury (~3&times; relapse) &amp; 1,000-kcal-equivalent colonic surge.</span>
+            <span class="t-pl"><strong>8. Alkohol i kofeina (kawa, mocna herbata, napoje energetyczne)</strong>Uszkadzaj&#261; barier&#281; jelitow&#261; (~3&times; ryzyko nawrotu) i pobudzaj&#261; skurcze okr&#281;&#380;nicy jak ci&#281;&#380;ki posi&#322;ek 1000 kcal.</span>
+          </div>
+        </div>
+        <div class="sources" style="margin-top: 10px;">
+          <a class="src-pill" href="https://www.medicines.org.uk/emc/product/558/smpc" target="_blank" rel="noopener noreferrer"><span class="t-en">Imodium SmPC</span><span class="t-pl">ChPL Imodium (UK)</span></a>
+          <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/16469680/" target="_blank" rel="noopener noreferrer"><span class="t-en">NSAID Relapse</span><span class="t-pl">Nawr&oacute;t po NLPZ</span></a>
+          <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/36806741/" target="_blank" rel="noopener noreferrer"><span class="t-en">S. boulardii Sepsis</span><span class="t-pl">Sepsa po S. boulardii</span></a>
+          <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/29174928/" target="_blank" rel="noopener noreferrer"><span class="t-en">Qing Dai PAH</span><span class="t-pl">Qing Dai (TNP)</span></a>
+          <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/28503781/" target="_blank" rel="noopener noreferrer"><span class="t-en">UPA CYP3A4 PK</span><span class="t-pl">Interakcje CYP3A4 (UPA)</span></a>
+          <a class="src-pill" href="https://pubmed.ncbi.nlm.nih.gov/15361498/" target="_blank" rel="noopener noreferrer"><span class="t-en">Alcohol UC</span><span class="t-pl">Alkohol w WZJG</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION F: CHRISTMAS / NEW YEAR EMERGENCY ESCALATION -->
+    <section id="sec-emergency">
+      <div class="sec-header">
+        <h2>
+          <span class="t-en">F. Christmas &amp; New Year Escalation Contacts (25–28 Dec &amp; 1 Jan)</span>
+          <span class="t-pl">F. Kontakty alarmowe na &#347;wi&#281;ta i Nowy Rok (25–28 gru i 1 sty)</span>
+        </h2>
+        <span class="sec-tag">NHS Acute Hospital</span>
+      </div>
+
+      <div class="emerg-card">
+        <div style="font-size: 13.5px; color: var(--ink-muted);">
+          <span class="t-en">
+            <strong>Working days (22–24 Dec, 29–31 Dec):</strong> Email <code>[local IBD nurse email]</code> (Name, DOB, NHS #, stool/blood log) AND leave voicemail on IBD Advice Line.<br />
+            <strong>Bank holidays / Nights / Weekends:</strong> Do <strong>NOT</strong> wait for voicemail—use documented SDEC/AMU open access, Switchboard (on-call team), NHS 111, or local A&amp;E.
+          </span>
+          <span class="t-pl">
+            <strong>Dni robocze (22–24 gru, 29–31 gru):</strong> Napisz na <code>[local IBD nurse email]</code> (imi&#281;, nazwisko, data ur., numer NHS, dziennik stolc&oacute;w i krwi) ORAZ zostaw wiadomo&#347;&#263; na linii IBD.<br />
+            <strong>&#346;wi&#281;ta / noce / weekendy:</strong> <strong>NIE czekaj</strong> na poczt&#281; g&#322;osow&#261; — skorzystaj z wpisanego dost&#281;pu na <strong>SDEC / AMU</strong>, centrali szpitala (dy&#380;urny zesp&oacute;&#322;), <strong>NHS 111</strong> lub <strong>SOR-u (A&amp;E) w szpitalu</strong>.
+          </span>
+        </div>
+
+        <div class="phone-row">
+          <a class="phone-btn" href="#note-sdec"><span class="t-en">IBD Advice Line (add below)</span><span class="t-pl">Infolinia IBD (wpisz poniżej)</span></a>
+          <a class="phone-btn" href="#note-sdec"><span class="t-en">Hospital Switchboard (add number below)</span><span class="t-pl">Centrala szpitala (wpisz nr poniżej)</span></a>
+          <a class="phone-btn" href="#note-sdec"><span class="t-en">Gastro Office (add below)</span><span class="t-pl">Sekretariat Gastro (wpisz poniżej)</span></a>
+          <a class="phone-btn urgent" href="tel:111"><span class="t-en">NHS 111 (Out-of-Hours Triage)</span><span class="t-pl">NHS 111 (pilna pomoc poza godz.)</span></a>
+        </div>
+
+        <div class="lab-grid" style="margin-top: 8px;">
+          <div class="lab-field">
+            <label for="note-sdec"><span class="t-en">Direct SDEC / AMU / Ward Phone</span><span class="t-pl">Bezpo&#347;redni nr SDEC / AMU / oddzia&#322;u</span></label>
+            <input id="note-sdec" data-note="note-sdec" data-ph-en="Write ward/SDEC direct number" data-ph-pl="Wpisz nr oddziału / SDEC" placeholder="Write ward/SDEC direct number" />
+          </div>
+          <div class="lab-field">
+            <label for="note-clinic"><span class="t-en">Booked Jan Review &amp; Homecare Ref</span><span class="t-pl">Termin kontroli w styczniu i firma homecare</span></label>
+            <input id="note-clinic" data-note="note-clinic" data-ph-en="Date / Homecare company" data-ph-pl="Data wizyty / dostawca homecare" placeholder="Date / Homecare company" />
+          </div>
+        </div>
+
+        <div style="margin-top: 10px; padding: 9px 11px; background: var(--red-bg); border: 1px solid var(--red-border); border-radius: 8px; font-size: 13px;">
+          <span class="t-en">
+            <strong style="color: var(--red);">Same-Day SDEC / A&amp;E Red Flags:</strong>
+            Repeated visible rectal blood (&ge;6 bloody stools/day) &bull; Fever &ge;37.8&deg;C or rigors &bull; Resting HR &gt;90–100 bpm / dizziness / unable to keep fluids or Upadacitinib down &bull; Severe/worsening abdominal pain or distension &bull; <strong>Painful blistering shingles rash</strong> (urgent same-day antivirals + pause Upadacitinib).
+          </span>
+          <span class="t-pl">
+            <strong style="color: var(--red);">Objawy alarmowe &rarr; SDEC / SOR (A&amp;E) tego samego dnia:</strong>
+            Powr&oacute;t widocznej krwi w stolcu (&ge;6 krwistych stolc&oacute;w/dob&#281;) &bull; Gor&#261;czka &ge;37,8&deg;C lub dreszcze &bull; T&#281;tno spoczynkowe &gt;90–100/min, zawroty g&#322;owy lub niemo&#380;no&#347;&#263; przyjmowania p&#322;yn&oacute;w/upadacytynibu &bull; Silny lub narastaj&#261;cy b&oacute;l albo wzd&#281;cie brzucha &bull; <strong>Bolesna p&#281;cherzykowa wysypka (p&oacute;&#322;pasiec)</strong> (pilne leki przeciwwirusowe tego samego dnia + wstrzymanie upadacytynibu).
+          </span>
+        </div>
+
+        <div class="sources">
+          <a class="src-pill" href="https://www.nhs.uk/conditions/ulcerative-colitis/" target="_blank" rel="noopener noreferrer"><span class="t-en">NHS Hospital Info</span><span class="t-pl">Informacje szpitalne</span></a>
+          <a class="src-pill" href="https://111.nhs.uk/" target="_blank" rel="noopener noreferrer"><span class="t-en">NHS Urgent &amp; A&amp;E</span><span class="t-pl">Pomoc pilna i SOR (NHS)</span></a>
+          <a class="src-pill" href="https://www.medicines.org.uk/emc/product/13935/smpc" target="_blank" rel="noopener noreferrer"><span class="t-en">Rinvoq Zoster Rule</span><span class="t-pl">ChPL Rinvoq (p&oacute;&#322;pasiec)</span></a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>
+        <span class="t-en">Companion Rinvoq guide: <a href="rinvoq-guide.html" style="color:var(--nhs-blue);font-weight:600;text-decoration:none;">rinvoq-guide.html</a></span>
+        <span class="t-pl">Przewodnik o leku Rinvoq: <a href="rinvoq-guide.html" style="color:var(--nhs-blue);font-weight:600;text-decoration:none;">rinvoq-guide.html</a></span>
+      </span>
+      <span>
+        <span class="t-en">Saved locally on this device (works offline on ward Wi-Fi)</span>
+        <span class="t-pl">Zapisywane lokalnie na telefonie (dzia&#322;a offline na oddziale)</span>
+      </span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "uc_ward_checklist_anon_v1";
+      const LANG_KEY = "uc_ward_lang";
+      const TITLES = {
+        en: "UC Inpatient Ward-Round Checklist (Mon 21 – Wed 23 Dec)",
+        pl: "Karta na obchód lekarski — WZJG (Pn 21 – Śr 23 gru)"
+      };
+
+      const checkboxes = Array.from(document.querySelectorAll('input[type="checkbox"][data-id]'));
+      const noteInputs = Array.from(document.querySelectorAll('input[data-note]'));
+      const langBtns = Array.from(document.querySelectorAll('.lang-btn[data-lang]'));
+      const progressFill = document.getElementById("progressFill");
+      const progressLabel = document.getElementById("progressLabel");
+      const resetBtn = document.getElementById("resetBtn");
+
+      let currentLang = "en";
+      try {
+        const savedLang = localStorage.getItem(LANG_KEY);
+        if (savedLang === "pl" || savedLang === "en") currentLang = savedLang;
+      } catch (e) {}
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : { checks: {}, notes: {} };
+        } catch (e) {
+          return { checks: {}, notes: {} };
+        }
+      }
+
+      function saveState(state) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage quota / private-mode errors gracefully
+        }
+      }
+
+      const state = loadState();
+      if (!state.checks) state.checks = {};
+      if (!state.notes) state.notes = {};
+
+      function updateProgressLabel(done, total) {
+        progressLabel.textContent = currentLang === "pl"
+          ? done + " / " + total + " gotowe"
+          : done + " / " + total + " done";
+      }
+
+      function applyLanguage(lang, persist) {
+        currentLang = lang === "pl" ? "pl" : "en";
+        document.body.classList.toggle("lang-en", currentLang === "en");
+        document.body.classList.toggle("lang-pl", currentLang === "pl");
+        document.documentElement.lang = currentLang === "pl" ? "pl" : "en-GB";
+        document.title = TITLES[currentLang];
+
+        langBtns.forEach((btn) => {
+          btn.setAttribute("aria-pressed", btn.dataset.lang === currentLang ? "true" : "false");
+        });
+
+        noteInputs.forEach((inp) => {
+          const ph = currentLang === "pl" ? inp.dataset.phPl : inp.dataset.phEn;
+          if (ph) inp.placeholder = ph;
+        });
+
+        if (persist) {
+          try {
+            localStorage.setItem(LANG_KEY, currentLang);
+          } catch (e) {}
+        }
+
+        const done = checkboxes.filter((cb) => cb.checked).length;
+        updateProgressLabel(done, checkboxes.length);
+      }
+
+      function syncUI() {
+        let done = 0;
+        checkboxes.forEach((cb) => {
+          const checked = Boolean(state.checks[cb.dataset.id]);
+          cb.checked = checked;
+          const card = cb.closest(".card");
+          if (card) card.classList.toggle("is-done", checked);
+          if (checked) done += 1;
+        });
+
+        const total = checkboxes.length;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        progressFill.style.width = pct + "%";
+        updateProgressLabel(done, total);
+
+        noteInputs.forEach((inp) => {
+          const val = state.notes[inp.dataset.note];
+          if (typeof val === "string" && inp.value !== val) {
+            inp.value = val;
+          }
+        });
+      }
+
+      langBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyLanguage(btn.dataset.lang, true);
+        });
+      });
+
+      checkboxes.forEach((cb) => {
+        cb.addEventListener("change", () => {
+          state.checks[cb.dataset.id] = cb.checked;
+          saveState(state);
+          syncUI();
+        });
+      });
+
+      noteInputs.forEach((inp) => {
+        inp.addEventListener("input", () => {
+          state.notes[inp.dataset.note] = inp.value;
+          saveState(state);
+        });
+      });
+
+      resetBtn.addEventListener("click", () => {
+        const msg = currentLang === "pl"
+          ? "Wyczyścić wszystkie zaznaczone punkty i wpisane wyniki badań na tym urządzeniu?"
+          : "Clear all ticked checkboxes and bedside lab notes on this device?";
+        if (!window.confirm(msg)) return;
+        state.checks = {};
+        state.notes = {};
+        noteInputs.forEach((inp) => { inp.value = ""; });
+        saveState(state);
+        syncUI();
+      });
+
+      // Expand all <details> automatically when printing
+      window.addEventListener("beforeprint", () => {
+        document.querySelectorAll("details").forEach((d) => {
+          d.dataset.wasOpen = d.open ? "1" : "0";
+          d.open = true;
+        });
+      });
+      window.addEventListener("afterprint", () => {
+        document.querySelectorAll("details").forEach((d) => {
+          if (d.dataset.wasOpen === "0") d.open = false;
+        });
+      });
+
+      syncUI();
+      applyLanguage(currentLang, false);
+    })();
+  </script>
+</body>
+</html>

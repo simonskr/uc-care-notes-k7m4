@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rinvoq (Upadacitinib) — Simple Visual Guide &amp; Evidence Map</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-subtle: #64748b;
+      --border: #dbe3ec;
+      --border-strong: #cbd5e1;
+      --nhs-blue: #005eb8;
+      --nhs-blue-soft: #e8f2fc;
+      --teal: #0f5c73;
+      --teal-soft: #e6f4f7;
+      --teal-border: #b8dce6;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --green: #15803d;
+      --green-bg: #f0fdf4;
+      --green-border: #bbf7d0;
+      --purple: #6d28d9;
+      --purple-bg: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 3px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.58;
+      font-size: 16px;
+      padding-bottom: 56px;
+    }
+
+    /* Language Toggle (Zero DOM Mutation) */
+    body.lang-en .t-pl { display: none !important; }
+    body.lang-pl .t-en { display: none !important; }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px 8px;
+    }
+
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand-badge {
+      background: var(--nhs-blue);
+      color: #fff;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 5px;
+      text-transform: uppercase;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 15.5px;
+      color: var(--ink);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 99px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      padding: 4px 11px;
+      border-radius: 99px;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--nhs-blue);
+      color: #fff;
+      box-shadow: 0 1px 2px rgba(0, 94, 184, 0.25);
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--nhs-blue);
+      background: var(--nhs-blue);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+
+    .btn:hover { background: #004b93; }
+
+    .nav-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 0 2px;
+      scrollbar-width: none;
+    }
+    .nav-pills::-webkit-scrollbar { display: none; }
+
+    .nav-pill {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--teal);
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      padding: 4px 11px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .nav-pill:hover { background: #d5edf3; }
+
+    /* Container */
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 18px 14px 28px;
+    }
+
+    /* Hero Intro */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--nhs-blue);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 15.5px;
+    }
+
+    .hero p + p { margin-top: 8px; }
+    .hero strong { color: var(--ink); }
+
+    /* Provenance Pill */
+    a.cite {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--nhs-blue);
+      background: var(--nhs-blue-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 4px;
+      padding: 2px 5px;
+      margin: 0 1px;
+      text-decoration: none;
+      vertical-align: super;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    a.cite:hover {
+      background: var(--nhs-blue);
+      color: #fff;
+    }
+
+    a.cite.est {
+      color: var(--amber);
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+
+    a.cite.est:hover {
+      background: var(--amber);
+      color: #fff;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 28px;
+      scroll-margin-top: 108px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .sec-head h2 {
+      margin: 0;
+      font-size: 18.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .sec-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 9px;
+      border-radius: 99px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid var(--teal-border);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    /* Timeline Stages */
+    .timeline {
+      display: grid;
+      gap: 11px;
+    }
+
+    .stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--nhs-blue);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stage.now {
+      border-left-color: var(--amber);
+      background: #fffdf5;
+      border-color: var(--amber-border);
+    }
+
+    .stage.win { border-left-color: var(--green); }
+    .stage.teal { border-left-color: var(--teal); }
+
+    .stage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .stage-time {
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .here-badge {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+
+    .stage p {
+      margin: 0 0 8px;
+      color: var(--ink-muted);
+      font-size: 15px;
+    }
+    .stage p:last-child { margin-bottom: 0; }
+    .stage strong { color: var(--ink); }
+
+    /* Horizontal Stat Bars */
+    .bar-group {
+      display: grid;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(150px, 1.1fr) 2fr auto;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .bar-row {
+        grid-template-columns: 1fr auto;
+      }
+      .bar-track {
+        grid-column: 1 / -1;
+        order: 3;
+      }
+    }
+
+    .bar-label {
+      color: var(--ink);
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .bar-track {
+      height: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 99px;
+    }
+    .bar-fill.blue { background: var(--nhs-blue); }
+    .bar-fill.teal { background: var(--teal); }
+    .bar-fill.green { background: var(--green); }
+    .bar-fill.amber { background: #d97706; }
+    .bar-fill.slate { background: #94a3b8; }
+
+    .bar-range {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-radius: 99px;
+      opacity: 0.92;
+    }
+
+    .bar-val {
+      font-weight: 800;
+      font-size: 14.5px;
+      color: var(--ink);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Callout — Honest Hospital Numbers */
+    .callout-compare {
+      background: var(--surface);
+      border: 1px solid var(--amber-border);
+      border-left: 5px solid var(--amber);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      margin-top: 14px;
+    }
+
+    .callout-compare h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .callout-note {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin: 10px 0 0;
+      padding-top: 8px;
+      border-top: 1px dashed var(--amber-border);
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    /* Section 2 — Answer Banner */
+    .yes-banner {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      border-left: 5px solid var(--green);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .yes-banner strong { color: var(--green); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 620px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .role-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .role-card.steroid { border-top: 4px solid var(--amber); }
+    .role-card.rinvoq { border-top: 4px solid var(--nhs-blue); }
+
+    .role-card h3 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      font-weight: 800;
+    }
+
+    .role-card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+
+    .team-note {
+      font-size: 14.5px;
+      color: var(--ink);
+      background: var(--nhs-blue-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+
+    /* SVG / Visual Taper Staircase */
+    .stair-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .stair-card h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .drop-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      margin: 10px 0 14px;
+      font-size: 14px;
+    }
+
+    .drop-box {
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .drop-arrow {
+      font-weight: 800;
+      color: var(--amber);
+      font-size: 13.5px;
+      text-align: center;
+    }
+
+    .stair-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .stair-svg-wrap svg {
+      display: block;
+      width: 100%;
+      min-width: 520px;
+      height: auto;
+    }
+
+    .quote-box {
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      border-left: 4px solid var(--teal);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      margin-top: 12px;
+      font-size: 14.5px;
+    }
+
+    .quote-box blockquote {
+      margin: 4px 0 0;
+      font-style: italic;
+      color: var(--ink);
+    }
+
+    .reasons-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 600px) {
+      .reasons-row { grid-template-columns: 1fr; }
+    }
+
+    .reason-pill {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+    .reason-pill strong { color: var(--ink); }
+
+    /* Precautions */
+    .precaution-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      box-shadow: var(--shadow);
+    }
+
+    .precaution-card h4 {
+      margin: 0 0 5px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .precaution-card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+
+    /* 4 Daily Rules 2x2 Grid */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .rules-grid { grid-template-columns: 1fr; }
+    }
+
+    .rule-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .rule-num {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      border-radius: 50%;
+      background: var(--nhs-blue);
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      display: grid;
+      place-content: center;
+    }
+
+    .rule-card h3 {
+      margin: 0 0 4px;
+      font-size: 15.5px;
+      font-weight: 800;
+    }
+
+    .rule-card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Provenance Mapping Table */
+    .prov-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+
+    table.prov-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 640px;
+    }
+
+    table.prov-table th,
+    table.prov-table td {
+      text-align: left;
+      vertical-align: top;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    table.prov-table th {
+      background: var(--surface-soft);
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+
+    table.prov-table tr:last-child td { border-bottom: none; }
+
+    table.prov-table tr {
+      scroll-margin-top: 110px;
+      transition: background 0.35s ease;
+    }
+
+    table.prov-table tr.flash {
+      background: #fef3c7 !important;
+    }
+
+    .ref-id {
+      display: inline-block;
+      font-weight: 800;
+      color: var(--nhs-blue);
+      background: var(--nhs-blue-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .ref-id.est {
+      color: var(--amber);
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+
+    .ev-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .ev-label { background: var(--nhs-blue-soft); color: var(--nhs-blue); border-color: #bfdbfe; }
+    .ev-guide { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
+    .ev-rct { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+    .ev-cohort { background: var(--purple-bg); color: var(--purple); border-color: var(--purple-border); }
+    .ev-pk { background: var(--surface-soft); color: var(--ink-muted); border-color: var(--border-strong); }
+    .ev-est { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+
+    .src-link {
+      display: inline-block;
+      color: var(--nhs-blue);
+      font-weight: 600;
+      text-decoration: none;
+      margin: 0 6px 3px 0;
+      border-bottom: 1px dotted #93c5fd;
+    }
+    .src-link:hover {
+      color: #003e7e;
+      border-bottom-style: solid;
+    }
+
+    .footer-note {
+      margin-top: 22px;
+      font-size: 12.5px;
+      color: var(--ink-subtle);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Clean A4 Print Styles */
+    @media print {
+      @page { size: A4 portrait; margin: 11mm; }
+      body { background: #fff; font-size: 10pt; padding-bottom: 0; }
+      .topbar { position: static; background: #fff; backdrop-filter: none; border-bottom: 2px solid #000; padding: 0 0 6px; margin-bottom: 10px; }
+      .toolbar-actions, .nav-pills { display: none !important; }
+      main { max-width: 100%; padding: 0; }
+      .card, .stage, .callout-compare, .role-card, .stair-card, .precaution-card, .rule-card, .prov-wrap, .hero {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .bar-fill, .bar-range, .rule-num, .brand-badge, .ev-badge, .ref-id, .here-badge, .yes-banner, .drop-strip {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      table.prov-table { min-width: 0; font-size: 8.5pt; }
+      table.prov-table tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="lang-en">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <div class="brand">
+          <span class="brand-badge">Rinvoq</span>
+          <span class="brand-title">
+            <span class="t-en">Upadacitinib — Simple Visual Guide</span>
+            <span class="t-pl">Upadacytynib — Prosty przewodnik wizualny</span>
+          </span>
+        </div>
+        <div class="toolbar-actions">
+          <div class="lang-toggle" role="group" aria-label="Language switch">
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-lang="pl" aria-pressed="false">PL</button>
+          </div>
+          <button type="button" class="btn" onclick="window.print()">
+            <span class="t-en">Print A4</span>
+            <span class="t-pl">Drukuj A4</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-pills" aria-label="Jump to section">
+        <a class="nav-pill" href="index.html">&larr; <span class="t-en">Home</span><span class="t-pl">Start</span></a>
+        <a class="nav-pill" href="#sec-timeline"><span class="t-en">Timeline &amp; Odds</span><span class="t-pl">Czas i skuteczno&#347;&#263;</span></a>
+        <a class="nav-pill" href="#sec-steroids"><span class="t-en">With Steroids</span><span class="t-pl">Ze sterydami</span></a>
+        <a class="nav-pill" href="#sec-rules"><span class="t-en">4 Daily Rules</span><span class="t-pl">4 proste zasady</span></a>
+        <a class="nav-pill" href="#sec-provenance"><span class="t-en">Claim &rarr; Source Map</span><span class="t-pl">Mapa &#378;r&oacute;de&#322;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Intro -->
+    <div class="hero">
+      <h1>
+        <span class="t-en">How Rinvoq works, how long it takes, and how it pairs with steroids</span>
+        <span class="t-pl">Jak dzia&#322;a Rinvoq, ile potrzebuje czasu i jak &#322;&#261;czy si&#281; ze sterydami</span>
+      </h1>
+      <p>
+        <span class="t-en"><strong>What it is:</strong> A once-daily targeted pill (<strong>45 mg starter dose</strong>) that turns down one specific inflammation switch (<strong>JAK1</strong>) inside the gut lining, instead of flattening the whole immune system like steroids.<a class="cite" href="#ref-1">[1]</a><a class="cite" href="#ref-2">[2]</a></span>
+        <span class="t-pl"><strong>Co to jest:</strong> Celowana tabletka przyjmowana raz dziennie (<strong>dawka pocz&#261;tkowa 45 mg</strong>), kt&oacute;ra wy&#322;&#261;cza jeden konkretny przeka&#378;nik zapalenia (<strong>JAK1</strong>) w &#347;luz&oacute;wce jelita, zamiast t&#322;umi&#263; ca&#322;y uk&#322;ad odporno&#347;ciowy tak szeroko jak sterydy.<a class="cite" href="#ref-1">[1]</a><a class="cite" href="#ref-2">[2]</a></span>
+      </p>
+      <p>
+        <span class="t-en"><strong>Why it helps after Infliximab:</strong> It is a <strong>small pill</strong>, not a large drip antibody — so it does <strong>not</strong> leak out through a bleeding colon the way Infliximab can.<a class="cite" href="#ref-7">[7]</a> Click any blue <strong>[#]</strong> tag to jump straight to its exact source below.</span>
+        <span class="t-pl"><strong>Dlaczego pomaga po infliksymabie:</strong> To <strong>ma&#322;a cz&#261;steczka w tabletce</strong>, a nie du&#380;e przeciwcia&#322;o z kropl&oacute;wki — dlatego <strong>nie wycieka</strong> przez krwawi&#261;ce jelito tak jak infliksymab.<a class="cite" href="#ref-7">[7]</a> Kliknij dowolny znaczek <strong>[#]</strong>, aby sprawdzi&#263; dok&#322;adne &#378;r&oacute;d&#322;o w tabeli na dole.</span>
+      </p>
+    </div>
+
+    <!-- SECTION 1: TIMELINE & VISUAL ODDS -->
+    <section id="sec-timeline">
+      <div class="sec-head">
+        <h2>
+          <span class="t-en">1. Effects &amp; Real Healing Timeline</span>
+          <span class="t-pl">1. Efekty i realny czas gojenia</span>
+        </h2>
+        <span class="sec-tag">
+          <span class="t-en">Fast ≠ Finished on Day 4</span>
+          <span class="t-pl">Szybki &ne; gotowy w 4. dobie</span>
+        </span>
+      </div>
+
+      <div class="timeline">
+        <!-- Stage 1 -->
+        <div class="stage now">
+          <div class="stage-top">
+            <span class="stage-time">
+              <span class="t-en">Days 1 – 5</span>
+              <span class="t-pl">Dni 1 – 5</span>
+            </span>
+            <span class="here-badge">
+              <span class="t-en">You are here &bull; Day 4</span>
+              <span class="t-pl">Jeste&#347;cie tutaj &bull; 4. dzie&#324;</span>
+            </span>
+          </div>
+          <p>
+            <span class="t-en">Reaches a steady level in the blood around <strong>Day 4</strong>.<a class="cite" href="#ref-10">[10]</a> <strong>Bleeding and sharp urgency</strong> are usually the first to calm down (often Days 1–3).<a class="cite" href="#ref-3">[3]</a> <strong>Toilet frequency and watery stool almost always heal last</strong> — the lining needs days to weeks to start soaking water back up. Still going often on Day 4–5 does <em>not</em> mean Rinvoq failed.<a class="cite" href="#ref-7">[7]</a></span>
+            <span class="t-pl">Osi&#261;ga sta&#322;y poziom we krwi oko&#322;o <strong>4. dnia</strong>.<a class="cite" href="#ref-10">[10]</a> <strong>Krwawienie i silne parcie</strong> zwykle ust&#281;puj&#261; jako pierwsze (cz&#281;sto dni 1–3).<a class="cite" href="#ref-3">[3]</a> <strong>Cz&#281;sto&#347;&#263; wizyt i wodnisto&#347;&#263; stolca wracaj&#261; do normy niemal zawsze na ko&#324;cu</strong> — &#347;luz&oacute;wka potrzebuje dni i tygodni, by zn&oacute;w wch&#322;ania&#263; wod&#281;. Cz&#281;ste wypr&oacute;&#380;nienia w 4.–5. dobie <em>nie oznaczaj&#261;</em> jeszcze pora&#380;ki leku.<a class="cite" href="#ref-7">[7]</a></span>
+          </p>
+        </div>
+
+        <!-- Stage 2 -->
+        <div class="stage">
+          <div class="stage-top">
+            <span class="stage-time">
+              <span class="t-en">Week 2</span>
+              <span class="t-pl">2. tydzie&#324;</span>
+            </span>
+          </div>
+          <p>
+            <span class="t-en">In Phase 3 trials, most early responders already feel a clear shift within 2 weeks:<a class="cite" href="#ref-4">[4]</a></span>
+            <span class="t-pl">W badaniach III fazy wi&#281;kszo&#347;&#263; odpowiadaj&#261;cych pacjent&oacute;w czuje wyra&#378;n&#261; popraw&#281; ju&#380; po 2 tygodniach:<a class="cite" href="#ref-4">[4]</a></span>
+          </p>
+          <div class="bar-group">
+            <div class="bar-row">
+              <span class="bar-label"><span class="t-en">Clear overall improvement</span><span class="t-pl">Wyra&#378;na poprawa og&oacute;lna</span></span>
+              <div class="bar-track"><div class="bar-fill blue" style="width: 59.4%;"></div></div>
+              <span class="bar-val">~59%<a class="cite" href="#ref-4">[4]</a></span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label"><span class="t-en">Early symptom remission</span><span class="t-pl">Wczesna remisja objaw&oacute;w</span></span>
+              <div class="bar-track"><div class="bar-fill teal" style="width: 26.9%;"></div></div>
+              <span class="bar-val">~27%<a class="cite" href="#ref-4">[4]</a></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage 3 -->
+        <div class="stage">
+          <div class="stage-top">
+            <span class="stage-time">
+              <span class="t-en">Week 8 (end of starter course)</span>
+              <span class="t-pl">8. tydzie&#324; (koniec dawki pocz&#261;tkowej)</span>
+            </span>
+          </div>
+          <p>
+            <span class="t-en">Strict remission including <strong>camera-confirmed healing</strong> on 45 mg once daily:<a class="cite" href="#ref-4">[4]</a></span>
+            <span class="t-pl">Pe&#322;na remisja razem z <strong>gojeniem potwierdzonym w kamerze</strong> na dawce 45 mg raz dziennie:<a class="cite" href="#ref-4">[4]</a></span>
+          </p>
+          <div class="bar-group">
+            <div class="bar-row">
+              <span class="bar-label"><span class="t-en">Strict remission (U-ACHIEVE / U-ACCOMPLISH)</span><span class="t-pl">Pe&#322;na remisja (2 badania III fazy)</span></span>
+              <div class="bar-track"><div class="bar-fill blue" style="width: 30%;"><div class="bar-range blue" style="left: 0; width: 100%;"></div></div></div>
+              <span class="bar-val">26–34%<a class="cite" href="#ref-4">[4]</a></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage 4 -->
+        <div class="stage teal">
+          <div class="stage-top">
+            <span class="stage-time">
+              <span class="t-en">Week 16 (built-in &ldquo;extra time&rdquo;)</span>
+              <span class="t-pl">16. tydzie&#324; (wbudowana &bdquo;dogrywka&rdquo;)</span>
+            </span>
+          </div>
+          <p>
+            <span class="t-en">If healing is only halfway there at Week 8, UK rules allow <strong>8 extra weeks on 45 mg</strong>.<a class="cite" href="#ref-1">[1]</a> Among slower responders who hadn't responded yet at Week 8:<a class="cite" href="#ref-5">[5]</a></span>
+            <span class="t-pl">Je&#347;li w 8. tygodniu poprawa jest tylko cz&#281;&#347;ciowa, przepisy UK pozwalaj&#261; na <strong>dodatkowe 8 tygodni dawki 45 mg</strong>.<a class="cite" href="#ref-1">[1]</a> W&#347;r&oacute;d os&oacute;b bez pe&#322;nej odpowiedzi w 8. tygodniu:<a class="cite" href="#ref-5">[5]</a></span>
+          </p>
+          <div class="bar-group">
+            <div class="bar-row">
+              <span class="bar-label"><span class="t-en">Late responders caught by Week 16</span><span class="t-pl">Odpowied&#378; uzyskana do 16. tygodnia</span></span>
+              <div class="bar-track"><div class="bar-fill teal" style="width: 59.1%;"></div></div>
+              <span class="bar-val">~59%<a class="cite" href="#ref-5">[5]</a></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage 5 -->
+        <div class="stage win">
+          <div class="stage-top">
+            <span class="stage-time">
+              <span class="t-en">Year 1 (lower maintenance dose)</span>
+              <span class="t-pl">1. rok (ni&#380;sza dawka podtrzymuj&#261;ca)</span>
+            </span>
+          </div>
+          <p>
+            <span class="t-en">Among people who responded to the starter course, full remission at 1 year (<strong>30 mg</strong> is often chosen after severe flares if no heart/clot risk exclusions):<a class="cite" href="#ref-1">[1]</a><a class="cite" href="#ref-6">[6]</a></span>
+            <span class="t-pl">U os&oacute;b, kt&oacute;re odpowiedzia&#322;y na start, pe&#322;na remisja po roku (<strong>30 mg</strong> cz&#281;sto wybiera si&#281; po ci&#281;&#380;kim rzucie przy braku przeciwwskaza&#324;):<a class="cite" href="#ref-1">[1]</a><a class="cite" href="#ref-6">[6]</a></span>
+          </p>
+          <div class="bar-group">
+            <div class="bar-row">
+              <span class="bar-label"><span class="t-en">Rinvoq 30 mg daily</span><span class="t-pl">Rinvoq 30 mg dziennie</span></span>
+              <div class="bar-track"><div class="bar-fill green" style="width: 53.6%;"></div></div>
+              <span class="bar-val">~54%<a class="cite" href="#ref-6">[6]</a></span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label"><span class="t-en">Rinvoq 15 mg daily</span><span class="t-pl">Rinvoq 15 mg dziennie</span></span>
+              <div class="bar-track"><div class="bar-fill blue" style="width: 40.4%;"></div></div>
+              <span class="bar-val">~40%<a class="cite" href="#ref-6">[6]</a></span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label"><span class="t-en">Placebo (sugar pill)</span><span class="t-pl">Placebo</span></span>
+              <div class="bar-track"><div class="bar-fill slate" style="width: 10.8%;"></div></div>
+              <span class="bar-val">~11%<a class="cite" href="#ref-6">[6]</a></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Separate Honest Callout: Severe Hospital Flares -->
+      <div class="callout-compare">
+        <h3>
+          <span class="t-en">Severe Hospital Flares (Avoiding Surgery) — Published Studies vs. Personalised Estimate</span>
+          <span class="t-pl">Ci&#281;&#380;ki rzut w szpitalu (unikni&#281;cie operacji) — badania vs. ocena indywidualna</span>
+        </h3>
+        <div class="bar-group">
+          <div class="bar-row">
+            <span class="bar-label"><span class="t-en">Hospital studies &bull; 3 months surgery-free</span><span class="t-pl">Badania szpitalne &bull; 3 mies. bez operacji</span></span>
+            <div class="bar-track"><div class="bar-fill teal" style="width: 80%;"></div></div>
+            <span class="bar-val">76–84%<a class="cite" href="#ref-7">[7]</a></span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label"><span class="t-en">Current picture &bull; 3 months (estimate)</span><span class="t-pl">Aktualny obraz &bull; 3 mies. (szacunek)</span></span>
+            <div class="bar-track"><div class="bar-fill amber" style="width: 67.5%;"></div></div>
+            <span class="bar-val">63–72%<a class="cite est" href="#ref-13">[13]</a></span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label"><span class="t-en">Hospital studies &bull; 1 year surgery-free</span><span class="t-pl">Badania szpitalne &bull; 1 rok bez operacji</span></span>
+            <div class="bar-track"><div class="bar-fill teal" style="width: 77%;"></div></div>
+            <span class="bar-val">~77%<a class="cite" href="#ref-7">[7]</a></span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label"><span class="t-en">Current picture &bull; 1 year (estimate)</span><span class="t-pl">Aktualny obraz &bull; 1 rok (szacunek)</span></span>
+            <div class="bar-track"><div class="bar-fill amber" style="width: 56.5%;"></div></div>
+            <span class="bar-val">51–62%<a class="cite est" href="#ref-13">[13]</a></span>
+          </div>
+        </div>
+        <p class="callout-note">
+          <span class="t-en"><span class="legend-dot" style="background: var(--teal);"></span><strong>Published data</strong> comes from real-world hospital groups. <span class="legend-dot" style="background: #d97706;"></span><strong>Amber bars</strong> are our team's <em>personalised clinical estimate</em> (not a published trial) — adjusted lower for 12 days on IV steroids, 6 unprovoked night trips, prior Infliximab failure, and pending biopsy/lab numbers.<a class="cite est" href="#ref-13">[13]</a></span>
+          <span class="t-pl"><span class="legend-dot" style="background: var(--teal);"></span><strong>Dane z bada&#324;</strong> pochodz&#261; z publikowanych grup szpitalnych. <span class="legend-dot" style="background: #d97706;"></span><strong>Bursztynowe paski</strong> to <em>indywidualny szacunek naszego zespo&#322;u</em> (nie wynik badania) — ostro&#380;nie obni&#380;ony za 12 dni steryd&oacute;w i.v., 6 samoistnych nocnych wizyt, wcze&#347;niejszy infliksymab i oczekuj&#261;ce wyniki.<a class="cite est" href="#ref-13">[13]</a></span>
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 2: RINVOQ + STEROIDS -->
+    <section id="sec-steroids">
+      <div class="sec-head">
+        <h2>
+          <span class="t-en">2. Taking Rinvoq With Hydrocortisone &amp; Prednisolone</span>
+          <span class="t-pl">2. Rinvoq razem z hydrokortyzonem i prednizolonem</span>
+        </h2>
+        <span class="sec-tag">
+          <span class="t-en">Safe Together</span>
+          <span class="t-pl">Bezpieczne razem</span>
+        </span>
+      </div>
+
+      <div class="yes-banner">
+        <span class="t-en"><strong>YES — completely normal and officially allowed.</strong> Rinvoq can be taken right alongside IV hydrocortisone or oral prednisolone, and a <strong>normal once-a-week taper</strong> is the official UK standard.<a class="cite" href="#ref-1">[1]</a><a class="cite" href="#ref-8">[8]</a></span>
+        <span class="t-pl"><strong>TAK — to standardowe i oficjalnie dopuszczone po&#322;&#261;czenie.</strong> Rinvoq mo&#380;na bra&#263; razem z hydrokortyzonem i.v. lub prednizolonem w tabletkach, a <strong>zwyk&#322;e schodzenie raz w tygodniu</strong> jest brytyjskim standardem.<a class="cite" href="#ref-1">[1]</a><a class="cite" href="#ref-8">[8]</a></span>
+      </div>
+
+      <div class="two-col">
+        <div class="role-card steroid">
+          <h3>
+            <span class="t-en">Steroids (Hydrocortisone / Prednisolone)</span>
+            <span class="t-pl">Sterydy (hydrokortyzon / prednizolon)</span>
+          </h3>
+          <p>
+            <span class="t-en">The <strong>temporary fire blanket</strong> — calms inflammation fast right now while the bowel is raw, then gently steps down.<a class="cite" href="#ref-8">[8]</a></span>
+            <span class="t-pl"><strong>Tymczasowy koc ga&#347;niczy</strong> — szybko wycisza stan zapalny tu i teraz, a potem powoli schodzi do zera.<a class="cite" href="#ref-8">[8]</a></span>
+          </p>
+        </div>
+        <div class="role-card rinvoq">
+          <h3>
+            <span class="t-en">Rinvoq (Upadacitinib 45 mg)</span>
+            <span class="t-pl">Rinvoq (upadacytynib 45 mg)</span>
+          </h3>
+          <p>
+            <span class="t-en">The <strong>long-term repair crew</strong> — switches off the core flare signal underneath so the bowel stays calm after steroids stop.<a class="cite" href="#ref-1">[1]</a><a class="cite" href="#ref-4">[4]</a></span>
+            <span class="t-pl"><strong>D&#322;ugoterminowa ekipa naprawcza</strong> — wy&#322;&#261;cza g&#322;&oacute;wny sygna&#322; zapalenia pod spodem, by jelito zosta&#322;o spokojne po zej&#347;ciu ze steryd&oacute;w.<a class="cite" href="#ref-1">[1]</a><a class="cite" href="#ref-4">[4]</a></span>
+          </p>
+        </div>
+      </div>
+
+      <div class="team-note">
+        <span class="t-en"><strong>No clash:</strong> They use different inflammatory switches, so neither stops the other from working. In Rinvoq's main trials, many patients stayed on steroids during the 8-week starter phase.<a class="cite" href="#ref-1">[1]</a><a class="cite" href="#ref-4">[4]</a></span>
+        <span class="t-pl"><strong>Zero konfliktu:</strong> Dzia&#322;aj&#261; przez r&oacute;&#380;ne mechanizmy, wi&#281;c nie os&#322;abiaj&#261; siebie nawzajem. W g&#322;&oacute;wnych badaniach Rinvoq wielu chorych bra&#322;o sterydy przez ca&#322;e 8 tygodni startu.<a class="cite" href="#ref-1">[1]</a><a class="cite" href="#ref-4">[4]</a></span>
+      </div>
+
+      <!-- Visual IV -> Oral Drop + 8-Week BSG Staircase -->
+      <div class="stair-card">
+        <h3>
+          <span class="t-en">Visual Map: Switching to Pills &amp; the Standard 8-Week Weekly Taper</span>
+          <span class="t-pl">Schemat: przej&#347;cie na tabletki i standardowe 8-tygodniowe schodzenie</span>
+        </h3>
+
+        <div class="drop-strip">
+          <div class="drop-box">
+            <span class="t-en">IV Hydrocortisone<br /><span style="color:var(--ink-muted); font-weight:600; font-size:13px;">400 mg / day (4&times;100 mg)</span></span>
+            <span class="t-pl">Hydrokortyzon i.v.<br /><span style="color:var(--ink-muted); font-weight:600; font-size:13px;">400 mg / dob&#281; (4&times;100 mg)</span></span>
+          </div>
+          <div class="drop-arrow">
+            <span class="t-en">&rarr; &minus;60% steroid strength &bull; &minus;92% salt/water effect &rarr;<br /><span style="font-weight:600; font-size:12px;">Body feels the dip at 24–48 h (watch 48 h in hospital!)<a class="cite est" href="#ref-13">[13]</a></span></span>
+            <span class="t-pl">&rarr; &minus;60% si&#322;y sterydu &bull; &minus;92% efektu wodno-solnego &rarr;<br /><span style="font-weight:600; font-size:12px;">Organizm odczuwa spadek po 24–48 h (obserwacja 48 h!)<a class="cite est" href="#ref-13">[13]</a></span></span>
+          </div>
+          <div class="drop-box">
+            <span class="t-en">Oral Prednisolone<br /><span style="color:var(--ink-muted); font-weight:600; font-size:13px;">40 mg once every morning<a class="cite" href="#ref-8">[8]</a></span></span>
+            <span class="t-pl">Prednizolon doustnie<br /><span style="color:var(--ink-muted); font-weight:600; font-size:13px;">40 mg raz rano<a class="cite" href="#ref-8">[8]</a></span></span>
+          </div>
+        </div>
+
+        <div class="stair-svg-wrap" role="img" aria-label="8-week standard BSG prednisolone taper staircase from 40 mg to 0 mg reducing by 5 mg weekly">
+          <svg viewBox="0 0 760 205" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="760" height="205" rx="10" fill="#f8fafc" stroke="#e2e8f0" />
+            <!-- Soft baseline -->
+            <line x1="28" y1="162" x2="734" y2="162" stroke="#cbd5e1" stroke-width="1.5" />
+            <!-- Adrenal care zone <= 20 mg -->
+            <rect x="380" y="88" width="352" height="74" rx="6" fill="#fef3c7" opacity="0.55" />
+            <text x="556" y="102" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#92400e" text-anchor="middle">≤20 mg: gentle step-down for adrenal glands</text>
+            <!-- 9 bars: 40,35,30,25,20,15,10,5,0 -->
+            <!-- Bar width 68, gap 10, start x=30, max height=120 at 40mg -->
+            <g font-family="system-ui, sans-serif" text-anchor="middle">
+              <!-- Wk 1: 40 -->
+              <rect x="32" y="42" width="66" height="120" rx="6" fill="#005eb8" />
+              <text x="65" y="34" font-size="12" font-weight="800" fill="#0f172a">40 mg</text>
+              <text x="65" y="181" font-size="11" font-weight="600" fill="#475569">Wk 1</text>
+              <!-- Wk 2: 35 -->
+              <rect x="110" y="57" width="66" height="105" rx="6" fill="#0b6bc7" />
+              <text x="143" y="49" font-size="12" font-weight="800" fill="#0f172a">35 mg</text>
+              <text x="143" y="181" font-size="11" font-weight="600" fill="#475569">Wk 2</text>
+              <!-- Wk 3: 30 -->
+              <rect x="188" y="72" width="66" height="90" rx="6" fill="#1778d6" />
+              <text x="221" y="64" font-size="12" font-weight="800" fill="#0f172a">30 mg</text>
+              <text x="221" y="181" font-size="11" font-weight="600" fill="#475569">Wk 3</text>
+              <!-- Wk 4: 25 -->
+              <rect x="266" y="87" width="66" height="75" rx="6" fill="#0f5c73" />
+              <text x="299" y="79" font-size="12" font-weight="800" fill="#0f172a">25 mg</text>
+              <text x="299" y="181" font-size="11" font-weight="600" fill="#475569">Wk 4</text>
+              <!-- Wk 5: 20 -->
+              <rect x="344" y="102" width="66" height="60" rx="6" fill="#d97706" />
+              <text x="377" y="94" font-size="12" font-weight="800" fill="#92400e">20 mg</text>
+              <text x="377" y="181" font-size="11" font-weight="600" fill="#475569">Wk 5</text>
+              <!-- Wk 6: 15 -->
+              <rect x="422" y="117" width="66" height="45" rx="6" fill="#d97706" opacity="0.88" />
+              <text x="455" y="109" font-size="12" font-weight="800" fill="#92400e">15 mg</text>
+              <text x="455" y="181" font-size="11" font-weight="600" fill="#475569">Wk 6</text>
+              <!-- Wk 7: 10 -->
+              <rect x="500" y="132" width="66" height="30" rx="6" fill="#d97706" opacity="0.76" />
+              <text x="533" y="124" font-size="12" font-weight="800" fill="#92400e">10 mg</text>
+              <text x="533" y="181" font-size="11" font-weight="600" fill="#475569">Wk 7</text>
+              <!-- Wk 8: 5 -->
+              <rect x="578" y="147" width="66" height="15" rx="5" fill="#d97706" opacity="0.64" />
+              <text x="611" y="139" font-size="12" font-weight="800" fill="#92400e">5 mg</text>
+              <text x="611" y="181" font-size="11" font-weight="600" fill="#475569">Wk 8</text>
+              <!-- Wk 9: 0 -->
+              <rect x="656" y="158" width="66" height="4" rx="2" fill="#15803d" />
+              <text x="689" y="149" font-size="12" font-weight="800" fill="#15803d">0 mg</text>
+              <text x="689" y="181" font-size="11" font-weight="700" fill="#15803d">Off</text>
+              <!-- Caption -->
+              <text x="380" y="198" font-size="10.5" font-weight="600" fill="#64748b">UK BSG standard: &minus;5 mg once every 7 days (not every 3 days) &mdash; steady morning dose [8, 9]</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="quote-box">
+          <strong style="color: var(--teal); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em;">
+            <span class="t-en">Official UK Rinvoq Leaflet (SmPC &sect;4.2)</span>
+            <span class="t-pl">Oficjalna charakterystyka leku Rinvoq w UK (ChPL &sect;4.2)</span>
+          </strong>
+          <a class="cite" href="#ref-1">[1]</a>
+          <blockquote>
+            <span class="t-en">&ldquo;corticosteroids may be reduced and/or discontinued <strong>in accordance with standard of care</strong>.&rdquo; (A fast 3-day crash taper is <strong>not</strong> required.)</span>
+            <span class="t-pl">&bdquo;kortykosteroidy mog&#261; by&#263; redukowane i/lub odstawiane <strong>zgodnie ze standardem leczenia</strong>&rdquo;. (Szybkie ci&#281;cie co 3 dni <strong>nie</strong> jest wymagane.)</span>
+          </blockquote>
+        </div>
+
+        <div class="reasons-row">
+          <div class="reason-pill">
+            <span class="t-en"><strong>1. Protects bowel healing over Christmas:</strong> Keeps a steady safety net under Rinvoq while clinics are shut.<a class="cite" href="#ref-8">[8]</a></span>
+            <span class="t-pl"><strong>1. Chroni jelito przez &#347;wi&#281;ta:</strong> Utrzymuje spokojn&#261; os&#322;on&#281; pod Rinvoqiem, gdy poradnie s&#261; zamkni&#281;te.<a class="cite" href="#ref-8">[8]</a></span>
+          </div>
+          <div class="reason-pill">
+            <span class="t-en"><strong>2. Wakes up sleepy adrenal glands:</strong> Slow drops below 20 mg prevent dizziness, nausea, and crushing fatigue.<a class="cite" href="#ref-9">[9]</a></span>
+            <span class="t-pl"><strong>2. Budzi zm&#281;czone nadnercza:</strong> Powolne schodzenie poni&#380;ej 20 mg chroni przed zawrotami, md&#322;o&#347;ciami i silnym os&#322;abieniem.<a class="cite" href="#ref-9">[9]</a></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two Quiet Precautions -->
+      <div class="two-col">
+        <div class="precaution-card">
+          <h4>
+            <span class="t-en">Lowered Defences &amp; Clot Cover</span>
+            <span class="t-pl">S&#322;absza odporno&#347;&#263; i ochrona przed zakrzepami</span>
+          </h4>
+          <p>
+            <span class="t-en">Because recent Infliximab (~5 weeks ago), strong steroids, and Rinvoq overlap briefly, doctors keep <strong>daily blood-thinner shots</strong> in hospital and may add a gentle preventative antibiotic (<strong>co-trimoxazole</strong>) until steroids drop below 20 mg.<a class="cite" href="#ref-11">[11]</a></span>
+            <span class="t-pl">Poniewa&#380; niedawny infliksymab (~5 tyg. temu), silne sterydy i Rinvoq na chwil&#281; si&#281; nak&#322;adaj&#261;, lekarze utrzymuj&#261; <strong>zastrzyki przeciwzakrzepowe</strong> i mog&#261; doda&#263; profilaktyczny antybiotyk (<strong>kotrimoksazol</strong>), dop&oacute;ki prednizolon nie spadnie poni&#380;ej 20 mg.<a class="cite" href="#ref-11">[11]</a></span>
+          </p>
+        </div>
+        <div class="precaution-card">
+          <h4>
+            <span class="t-en">Quiet Blood Marker (CRP)</span>
+            <span class="t-pl">Wyciszony wynik krwi (CRP)</span>
+          </h4>
+          <p>
+            <span class="t-en">Both steroids and Rinvoq push the blood inflammation marker (<strong>CRP</strong>) down quickly — so doctors check real symptoms and bowel checks too, not CRP alone.<a class="cite" href="#ref-11">[11]</a></span>
+            <span class="t-pl">Zar&oacute;wno sterydy, jak i Rinvoq szybko obni&#380;aj&#261; <strong>CRP</strong> we krwi — dlatego lekarze patrz&#261; te&#380; na objawy i badanie jelita, a nie na samo CRP.<a class="cite" href="#ref-11">[11]</a></span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 4 EASY DAILY RULES -->
+    <section id="sec-rules">
+      <div class="sec-head">
+        <h2>
+          <span class="t-en">3. Four Easy Daily Rules</span>
+          <span class="t-pl">3. Cztery proste zasady na co dzie&#324;</span>
+        </h2>
+        <span class="sec-tag">
+          <span class="t-en">Zero Stress</span>
+          <span class="t-pl">Bez komplikacji</span>
+        </span>
+      </div>
+
+      <div class="rules-grid">
+        <div class="rule-card">
+          <div class="rule-num">1</div>
+          <div>
+            <h3>
+              <span class="t-en">Once a day, food optional</span>
+              <span class="t-pl">Raz dziennie, z jedzeniem lub bez</span>
+            </h3>
+            <p>
+              <span class="t-en">Take at roughly the same time daily — with or without food, whichever feels easiest on the stomach.<a class="cite" href="#ref-1">[1]</a><a class="cite" href="#ref-10">[10]</a></span>
+              <span class="t-pl">Przyjmuj mniej wi&#281;cej o tej samej porze dnia — z posi&#322;kiem albo bez, tak jak wygodniej dla &#380;o&#322;&#261;dka.<a class="cite" href="#ref-1">[1]</a><a class="cite" href="#ref-10">[10]</a></span>
+            </p>
+          </div>
+        </div>
+
+        <div class="rule-card">
+          <div class="rule-num">2</div>
+          <div>
+            <h3>
+              <span class="t-en">Swallow whole</span>
+              <span class="t-pl">Po&#322;ykaj w ca&#322;o&#347;ci</span>
+            </h3>
+            <p>
+              <span class="t-en">Never crush, split, or chew — it is a slow-release tablet built to release gently over the day.<a class="cite" href="#ref-1">[1]</a></span>
+              <span class="t-pl">Nigdy nie krusz, nie dziel i nie gry&#378; — tabletka uwalnia lek stopniowo przez ca&#322;y dzie&#324;.<a class="cite" href="#ref-1">[1]</a></span>
+            </p>
+          </div>
+        </div>
+
+        <div class="rule-card">
+          <div class="rule-num">3</div>
+          <div>
+            <h3>
+              <span class="t-en">Watch 3 simple clashes</span>
+              <span class="t-pl">Uwa&#380;aj na 3 proste rzeczy</span>
+            </h3>
+            <p>
+              <span class="t-en">Skip <strong>grapefruit</strong> (plus Seville oranges/pomelo) and <strong>St John's Wort</strong>. Always tell any GP you take Rinvoq so they avoid <strong>clarithromycin</strong>.<a class="cite" href="#ref-1">[1]</a><a class="cite" href="#ref-10">[10]</a></span>
+              <span class="t-pl">Omijaj <strong>grejpfruty</strong> (te&#380; gorzkie pomara&#324;cze/pomelo) i <strong>dziurawiec</strong>. Zawsze m&oacute;w lekarzowi rodzinnemu (GP), &#380;e bierzesz Rinvoq, aby unikn&#261;&#263; antybiotyku <strong>klarytromycyny</strong>.<a class="cite" href="#ref-1">[1]</a><a class="cite" href="#ref-10">[10]</a></span>
+            </p>
+          </div>
+        </div>
+
+        <div class="rule-card">
+          <div class="rule-num">4</div>
+          <div>
+            <h3>
+              <span class="t-en">Free NHS Shingrix&reg; later</span>
+              <span class="t-pl">Darmowa szczepionka Shingrix&reg; p&oacute;&#378;niej</span>
+            </h3>
+            <p>
+              <span class="t-en">Once the flare calms and steroids finish, ask your GP for the <strong>non-live shingles vaccine (Shingrix&reg;)</strong> — UK NHS covers all adults 18+ on Rinvoq.<a class="cite" href="#ref-6">[6]</a><a class="cite" href="#ref-12">[12]</a></span>
+              <span class="t-pl">Gdy rzut si&#281; wyciszy i sko&#324;cz&#261; sterydy, popro&#347; GP o <strong>nie&#380;yw&#261; szczepionk&#281; przeciw p&oacute;&#322;pa&#347;cowi (Shingrix&reg;)</strong> — NHS refunduje j&#261; dla wszystkich 18+ na Rinvoqu.<a class="cite" href="#ref-6">[6]</a><a class="cite" href="#ref-12">[12]</a></span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CLAIM-TO-PROVENANCE MAP -->
+    <section id="sec-provenance">
+      <div class="sec-head">
+        <h2>
+          <span class="t-en">4. Claim-to-Provenance Map (Every Fact &rarr; Exact Source)</span>
+          <span class="t-pl">4. Mapa dowod&oacute;w (Ka&#380;de twierdzenie &rarr; dok&#322;adne &#378;r&oacute;d&#322;o)</span>
+        </h2>
+        <span class="sec-tag">
+          <span class="t-en">100% Verified Links</span>
+          <span class="t-pl">100% sprawdzonych link&oacute;w</span>
+        </span>
+      </div>
+
+      <div class="prov-wrap">
+        <table class="prov-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th><span class="t-en">Claim / Number on This Page</span><span class="t-pl">Twierdzenie / liczba na tej stronie</span></th>
+              <th><span class="t-en">Type</span><span class="t-pl">Rodzaj dowodu</span></th>
+              <th><span class="t-en">Source &amp; Link</span><span class="t-pl">&#377;r&oacute;d&#322;o i link</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="ref-1">
+              <td><span class="ref-id">[1]</span></td>
+              <td>
+                <span class="t-en">45 mg JAK1 starter dose; 16-week extra-time option; 30/15 mg maintenance; swallow whole; grapefruit/St John's Wort/clarithromycin; exact quote <em>&ldquo;standard of care&rdquo;</em> steroid taper.</span>
+                <span class="t-pl">Dawka pocz&#261;tkowa 45 mg JAK1; opcja wyd&#322;u&#380;enia do 16 tyg.; podtrzymanie 30/15 mg; po&#322;yka&#263; w ca&#322;o&#347;ci; grejpfrut/dziurawiec/klarytromycyna; cytat o odstawianiu steryd&oacute;w wg standardu leczenia.</span>
+              </td>
+              <td><span class="ev-badge ev-label"><span class="t-en">UK Drug Label</span><span class="t-pl">ChPL UK</span></span></td>
+              <td>
+                <a class="src-link" href="https://www.medicines.org.uk/emc/product/13935/smpc" target="_blank" rel="noopener noreferrer">Rinvoq 45 mg SmPC</a>
+                <a class="src-link" href="https://www.medicines.org.uk/emc/product/12830/smpc" target="_blank" rel="noopener noreferrer">30 mg SmPC</a>
+                <a class="src-link" href="https://www.medicines.org.uk/emc/product/10972/smpc" target="_blank" rel="noopener noreferrer">15 mg SmPC</a>
+              </td>
+            </tr>
+            <tr id="ref-2">
+              <td><span class="ref-id">[2]</span></td>
+              <td>
+                <span class="t-en">Approved NHS option for adults with moderate-to-severe UC after conventional or biologic (e.g. Infliximab) failure.</span>
+                <span class="t-pl">Zatwierdzona w NHS opcja dla doros&#322;ych z umiarkowanym/ci&#281;&#380;kim WZJG po niepowodzeniu terapii konwencjonalnej lub biologicznej (np. infliksymabu).</span>
+              </td>
+              <td><span class="ev-badge ev-guide"><span class="t-en">UK Guideline</span><span class="t-pl">Wytyczne UK</span></span></td>
+              <td>
+                <a class="src-link" href="https://www.nice.org.uk/guidance/ta856" target="_blank" rel="noopener noreferrer">NICE TA856 (2023)</a>
+              </td>
+            </tr>
+            <tr id="ref-3">
+              <td><span class="ref-id">[3]</span></td>
+              <td>
+                <span class="t-en">Bleeding, stool frequency, and sharp urgency can begin improving as early as Days 1–3 on 45 mg once daily.</span>
+                <span class="t-pl">Krwawienie, cz&#281;sto&#347;&#263; stolc&oacute;w i nag&#322;e parcie mog&#261; zaczyna&#263; si&#281; poprawia&#263; ju&#380; w dniach 1–3 na dawce 45 mg 1&times;/d.</span>
+              </td>
+              <td><span class="ev-badge ev-rct"><span class="t-en">Phase 3 RCT</span><span class="t-pl">Badanie III fazy</span></span></td>
+              <td>
+                <a class="src-link" href="https://pubmed.ncbi.nlm.nih.gov/36464141/" target="_blank" rel="noopener noreferrer">Loftus et al. 2023 (PMID 36464141)</a>
+              </td>
+            </tr>
+            <tr id="ref-4">
+              <td><span class="ref-id">[4]</span></td>
+              <td>
+                <span class="t-en">Week 2: 59.4% clinical response / 26.9% early remission. Week 8: 26–34% strict clinical remission (incl. camera healing). Steroids permitted during trials.</span>
+                <span class="t-pl">2. tydz.: 59,4% odpowiedzi / 26,9% wczesnej remisji. 8. tydz.: 26–34% pe&#322;nej remisji (z kamer&#261;). Sterydy dozwolone w trakcie bada&#324;.</span>
+              </td>
+              <td><span class="ev-badge ev-rct"><span class="t-en">Phase 3 RCT</span><span class="t-pl">Badanie III fazy</span></span></td>
+              <td>
+                <a class="src-link" href="https://pubmed.ncbi.nlm.nih.gov/35644166/" target="_blank" rel="noopener noreferrer">Danese et al. 2022, Lancet (PMID 35644166)</a>
+              </td>
+            </tr>
+            <tr id="ref-5">
+              <td><span class="ref-id">[5]</span></td>
+              <td>
+                <span class="t-en">59.1% (75/127) of Week-8 non-responders responded by Week 16 after 8 extra weeks on 45 mg once daily.</span>
+                <span class="t-pl">59,1% (75/127) os&oacute;b bez odpowiedzi w 8. tyg. uzyska&#322;o odpowied&#378; do 16. tyg. po dodatkowych 8 tyg. dawki 45 mg.</span>
+              </td>
+              <td><span class="ev-badge ev-rct"><span class="t-en">Phase 3 RCT</span><span class="t-pl">Badanie III fazy</span></span></td>
+              <td>
+                <a class="src-link" href="https://pubmed.ncbi.nlm.nih.gov/38010661/" target="_blank" rel="noopener noreferrer">Panaccione et al. 2024 (PMID 38010661)</a>
+              </td>
+            </tr>
+            <tr id="ref-6">
+              <td><span class="ref-id">[6]</span></td>
+              <td>
+                <span class="t-en">1-year maintenance remission: 53.6% (30 mg) vs 40.4% (15 mg) vs 10.8% (placebo). Shingles (zoster) rates: 6.0–7.3 events / 100 patient-years.</span>
+                <span class="t-pl">Remisja po roku: 53,6% (30 mg) vs 40,4% (15 mg) vs 10,8% (placebo). Cz&#281;sto&#347;&#263; p&oacute;&#322;pa&#347;ca: 6,0–7,3 / 100 pacjento-lat.</span>
+              </td>
+              <td><span class="ev-badge ev-rct"><span class="t-en">Phase 3 RCT</span><span class="t-pl">Badanie III fazy</span></span></td>
+              <td>
+                <a class="src-link" href="https://pubmed.ncbi.nlm.nih.gov/37683686/" target="_blank" rel="noopener noreferrer">Vermeire et al. 2023 (PMID 37683686)</a>
+              </td>
+            </tr>
+            <tr id="ref-7">
+              <td><span class="ref-id">[7]</span></td>
+              <td>
+                <span class="t-en">Small molecule avoids faecal washout seen with Infliximab; hospital rescue cohorts show 76–84% surgery-free at 90 days (16.3–24% colectomy) and ~77% at 1 year. Toilet frequency lags mucosal healing in 25–60% of patients.</span>
+                <span class="t-pl">Ma&#322;a cz&#261;steczka nie wycieka z ka&#322;em jak infliksymab; badania szpitalne: 76–84% bez operacji po 90 dniach i ~77% po roku. Cz&#281;sto&#347;&#263; stolc&oacute;w normalizuje si&#281; p&oacute;&#378;niej ni&#380; &#347;luz&oacute;wka (25–60% os&oacute;b).</span>
+              </td>
+              <td><span class="ev-badge ev-cohort"><span class="t-en">Hospital Cohort</span><span class="t-pl">Badania szpitalne</span></span></td>
+              <td>
+                <a class="src-link" href="https://pubmed.ncbi.nlm.nih.gov/39186564/" target="_blank" rel="noopener noreferrer">Damianos 2025 (39186564)</a>
+                <a class="src-link" href="https://pubmed.ncbi.nlm.nih.gov/38275248/" target="_blank" rel="noopener noreferrer">Berinstein 2024 (38275248)</a>
+                <a class="src-link" href="https://pubmed.ncbi.nlm.nih.gov/42772622/" target="_blank" rel="noopener noreferrer">Gilmore 2026 (42772622)</a>
+                <a class="src-link" href="https://pubmed.ncbi.nlm.nih.gov/27590995/" target="_blank" rel="noopener noreferrer">Colombel 2017 (27590995)</a>
+                <a class="src-link" href="https://pubmed.ncbi.nlm.nih.gov/29913273/" target="_blank" rel="noopener noreferrer">Narula 2019 (29913273)</a>
+              </td>
+            </tr>
+            <tr id="ref-8">
+              <td><span class="ref-id">[8]</span></td>
+              <td>
+                <span class="t-en">UK standard oral prednisolone taper: 40 mg every morning, reducing by 5 mg once every 7 days over 8 weeks. Observe inpatient on oral steroids before discharge.</span>
+                <span class="t-pl">Standard UK dla prednizolonu: 40 mg rano, redukcja o 5 mg co 7 dni przez 8 tygodni. Obserwacja w szpitalu na tabletkach przed wypisem.</span>
+              </td>
+              <td><span class="ev-badge ev-guide"><span class="t-en">UK Guideline</span><span class="t-pl">Wytyczne UK</span></span></td>
+              <td>
+                <a class="src-link" href="https://pubmed.ncbi.nlm.nih.gov/31562236/" target="_blank" rel="noopener noreferrer">BSG 2019 (31562236)</a>
+                <a class="src-link" href="https://pubmed.ncbi.nlm.nih.gov/40550582/" target="_blank" rel="noopener noreferrer">BSG 2025 (40550582)</a>
+                <a class="src-link" href="https://pubmed.ncbi.nlm.nih.gov/35416799/" target="_blank" rel="noopener noreferrer">Dulai RAND 2022 (35416799)</a>
+              </td>
+            </tr>
+            <tr id="ref-9">
+              <td><span class="ref-id">[9]</span></td>
+              <td>
+                <span class="t-en">Slow steroid reduction below ~20 mg allows suppressed adrenal glands to recover safely and prevents withdrawal symptoms; Steroid Emergency Card required.</span>
+                <span class="t-pl">Powolne schodzenie poni&#380;ej ~20 mg pozwala nadnerczom bezpiecznie si&#281; obudzi&#263; i chroni przed objawami odstawienia; wymagana karta sterydowa.</span>
+              </td>
+              <td><span class="ev-badge ev-guide"><span class="t-en">UK Guideline</span><span class="t-pl">Wytyczne UK / UE</span></span></td>
+              <td>
+                <a class="src-link" href="https://pubmed.ncbi.nlm.nih.gov/38714321/" target="_blank" rel="noopener noreferrer">ESE 2024 (38714321)</a>
+                <a class="src-link" href="https://www.nice.org.uk/guidance/ng243" target="_blank" rel="noopener noreferrer">NICE NG243</a>
+              </td>
+            </tr>
+            <tr id="ref-10">
+              <td><span class="ref-id">[10]</span></td>
+              <td>
+                <span class="t-en">Steady blood level ~Day 4 (half-life ~9–14 h); food does not meaningfully change exposure; strong CYP3A4 inhibitors (clarithromycin/grapefruit) +75% exposure, inducers (St John's Wort) &minus;60%.</span>
+                <span class="t-pl">Sta&#322;y poziom we krwi ~4. dnia (t&frac12; ~9–14 h); jedzenie nie zaburza wch&#322;aniania; silne inhibitory CYP3A4 (klarytromycyna/grejpfrut) +75%, induktory (dziurawiec) &minus;60%.</span>
+              </td>
+              <td><span class="ev-badge ev-pk"><span class="t-en">PK/PD Study</span><span class="t-pl">Farmakokinetyka</span></span></td>
+              <td>
+                <a class="src-link" href="https://pubmed.ncbi.nlm.nih.gov/28503781/" target="_blank" rel="noopener noreferrer">Mohamed 2017 (28503781)</a>
+                <a class="src-link" href="https://pubmed.ncbi.nlm.nih.gov/30945116/" target="_blank" rel="noopener noreferrer">Kl&uuml;nder 2019 (30945116)</a>
+              </td>
+            </tr>
+            <tr id="ref-11">
+              <td><span class="ref-id">[11]</span></td>
+              <td>
+                <span class="t-en">JAK1 blockade + steroids both blunt blood CRP; daily hospital blood-thinner (LMWH) mandatory; preventative co-trimoxazole on triple-overlap immunosuppression; MHRA JAKi class safety guidance.</span>
+                <span class="t-pl">Blokada JAK1 i sterydy razem obni&#380;aj&#261; CRP we krwi; codzienna heparyna w szpitalu obowi&#261;zkowa; kotrimoksazol przy potr&oacute;jnej immunosupresji; zalecenia MHRA.</span>
+              </td>
+              <td><span class="ev-badge ev-pk"><span class="t-en">PK/PD &amp; Safety</span><span class="t-pl">Mechanizm / bezp.</span></span></td>
+              <td>
+                <a class="src-link" href="https://pubmed.ncbi.nlm.nih.gov/31654094/" target="_blank" rel="noopener noreferrer">Febvre-James 2020 (31654094)</a>
+                <a class="src-link" href="https://pubmed.ncbi.nlm.nih.gov/33730753/" target="_blank" rel="noopener noreferrer">ECCO 2021 (33730753)</a>
+                <a class="src-link" href="https://pubmed.ncbi.nlm.nih.gov/34453143/" target="_blank" rel="noopener noreferrer">Olivera 2021 (34453143)</a>
+                <a class="src-link" href="https://www.gov.uk/drug-safety-update/janus-kinase-jak-inhibitors-new-measures-to-reduce-risks-of-major-cardiovascular-events-malignancy-venous-thromboembolism-serious-infections-and-increased-mortality" target="_blank" rel="noopener noreferrer">MHRA Apr 2023</a>
+              </td>
+            </tr>
+            <tr id="ref-12">
+              <td><span class="ref-id">[12]</span></td>
+              <td>
+                <span class="t-en">Effective 1 Sept 2025, UK NHS Shingrix&reg; (non-live 2-dose shingles vaccine) expanded to all severely immunosuppressed adults aged 18+ (explicitly covering JAK inhibitors).</span>
+                <span class="t-pl">Od 1 wrze&#347;nia 2025 r. NHS refunduje Shingrix&reg; (nie&#380;ywa, 2 dawki) dla wszystkich doros&#322;ych 18+ z ci&#281;&#380;k&#261; immunosupresj&#261; (w tym na lekach JAKi).</span>
+              </td>
+              <td><span class="ev-badge ev-guide"><span class="t-en">UK Policy</span><span class="t-pl">Polityka NHS UK</span></span></td>
+              <td>
+                <a class="src-link" href="https://www.gov.uk/government/publications/shingles-herpes-zoster-the-green-book-chapter-28a" target="_blank" rel="noopener noreferrer">UKHSA Green Book Ch 28a</a>
+              </td>
+            </tr>
+            <tr id="ref-13">
+              <td><span class="ref-id est">[13]</span></td>
+              <td>
+                <span class="t-en"><strong>Personalised estimate (NOT a trial):</strong> Individual 63–72% (3 mo) / 51–62% (1 yr) surgery-free odds; &minus;60% steroid / &minus;92% salt-water potency drop (400 mg IV hydrocortisone &rarr; 40 mg pred) peaking at 24–48 h &rarr; 48 h hospital observation.</span>
+                <span class="t-pl"><strong>Indywidualny szacunek (NIE badanie):</strong> szanse indywidualne 63–72% (3 mies.) / 51–62% (rok) bez operacji; spadek si&#322;y &minus;60% / efektu wodno-solnego &minus;92% (400 mg HC i.v. &rarr; 40 mg pred) po 24–48 h &rarr; 48 h obserwacji.</span>
+              </td>
+              <td><span class="ev-badge ev-est"><span class="t-en">MDT Estimate</span><span class="t-pl">Szacunek MDT</span></span></td>
+              <td>
+                <span style="color: var(--ink-muted);">
+                  <span class="t-en">Internal 5-expert consultation (<code>clinical consultation notes</code>, 20 Dec 2026)</span>
+                  <span class="t-pl">Wewn&#281;trzna konsultacja 5 ekspert&oacute;w (<code>clinical consultation notes</code>, 20 gru 2026)</span>
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>
+        <span class="t-en">For patient understanding &amp; shared discussion with the hospital Gastro team.</span>
+        <span class="t-pl">Dla spokojnego zrozumienia i wsp&oacute;lnej rozmowy z zespo&#322;em gastro w szpitalu.</span>
+      </span>
+      <span>
+        <span class="t-en">Companions: <a href="ward-checklist.html" style="color:var(--nhs-blue);font-weight:600;text-decoration:none;">ward-checklist.html</a></span>
+        <span class="t-pl">Dodatkowo: <a href="ward-checklist.html" style="color:var(--nhs-blue);font-weight:600;text-decoration:none;">ward-checklist.html</a></span>
+      </span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const LANG_KEY = "uc_rinvoq_lang";
+      const TITLES = {
+        en: "Rinvoq (Upadacitinib) — Simple Visual Guide & Evidence Map",
+        pl: "Rinvoq (Upadacytynib) — Prosty przewodnik wizualny i mapa źródeł"
+      };
+      const langBtns = Array.from(document.querySelectorAll(".lang-btn[data-lang]"));
+
+      let currentLang = "en";
+      try {
+        const saved = localStorage.getItem(LANG_KEY);
+        if (saved === "pl" || saved === "en") currentLang = saved;
+      } catch (e) {}
+
+      function applyLanguage(lang, persist) {
+        currentLang = lang === "pl" ? "pl" : "en";
+        document.body.classList.toggle("lang-en", currentLang === "en");
+        document.body.classList.toggle("lang-pl", currentLang === "pl");
+        document.documentElement.lang = currentLang === "pl" ? "pl" : "en-GB";
+        document.title = TITLES[currentLang];
+        langBtns.forEach((btn) => {
+          btn.setAttribute("aria-pressed", btn.dataset.lang === currentLang ? "true" : "false");
+        });
+        if (persist) {
+          try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
+        }
+      }
+
+      langBtns.forEach((btn) => {
+        btn.addEventListener("click", () => applyLanguage(btn.dataset.lang, true));
+      });
+
+      // Highlight provenance table row briefly when clicking any [n] pill
+      document.querySelectorAll('a.cite[href^="#ref-"]').forEach((link) => {
+        link.addEventListener("click", () => {
+          const targetId = link.getAttribute("href").slice(1);
+          const row = document.getElementById(targetId);
+          if (!row) return;
+          document.querySelectorAll("tr.flash").forEach((r) => r.classList.remove("flash"));
+          row.classList.add("flash");
+          window.setTimeout(() => row.classList.remove("flash"), 2200);
+        });
+      });
+
+      applyLanguage(currentLang, false);
+    })();
+  </script>
+</body>
+</html>
